@@ -120,3 +120,12 @@ Sửa PRD.md và DESIGN.md cho khớp: bỏ mọi chỗ nhắc tới chân trang
 Không dùng force push. Nếu có lỗi, giải thích lỗi trước rồi mới sửa. Xong thì báo tôi kết quả git status và git remote -v.
 **Kết quả:** Đã kiểm tra không có `.env`, mật khẩu hay `service_role`, xác nhận `.nojekyll` đã có, `DO_AN` và các thư mục cha chưa là Git repo, `user.name` (`nguyenbao214`) và `user.email` (`baonguyen2104tk@gmail.com`) đã cấu hình. Đã khởi tạo Git tại `Pow_bo_file_v4`, commit `"Khung 6 trang Pow"` trên nhánh `main`, kết nối remote `origin` tới `https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong.git` và thực hiện push.
 **File thay đổi:** `Pow_bo_file_v4/PROMPTS.md` (cùng toàn bộ file trong repo mới khởi tạo tại `Pow_bo_file_v4`).
+
+## Prompt 12 (25/12/2026, 22:39)
+**Prompt:** Lỗi: các phần tử có thuộc tính hidden vẫn hiện ra. Ở phan-loai.html cả 6 bước hiện cùng lúc, ở phat-thai.html nút "Hủy sửa" hiện khi không ở chế độ sửa. Nguyên nhân có thể là các class như .form-group và .btn đặt display, ghi đè hidden.
+
+Thêm quy tắc [hidden] { display: none !important; } vào phần đầu css/style.css. Kiểm tra lại: phan-loai.html chỉ hiện đúng một bước, Tiếp tục và Quay lại chạy đủ 6 bước; phat-thai.html chỉ hiện "Hủy sửa" khi có ?sua= trên URL; hộp thoại xóa ở ban-uoc-tinh.html vẫn mở và đóng được. Chỉ sửa lỗi này.
+
+Ghi vào PROMPTS.md theo mẫu, commit "Sửa lỗi phần tử ẩn vẫn hiện" và push.
+**Kết quả:** Đã thêm `[hidden] { display: none !important; }` vào phần đầu `css/style.css`. Kiểm tra qua Chrome headless: `phan-loai.html` chỉ hiện đúng 1 bước mỗi lần và chuyển đủ 6 bước khi bấm Tiếp tục/Quay lại; `phat-thai.html` ẩn nút "Hủy sửa" khi không có `?sua=` (`display: none`) và hiện khi có `?sua=mau-1` (`display: flex`); hộp thoại xóa ở `ban-uoc-tinh.html` mở (`flex`) và đóng (`none`) bình thường. Đã commit `"Sửa lỗi phần tử ẩn vẫn hiện"` và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/css/style.css`, `Pow_bo_file_v4/PROMPTS.md`.
