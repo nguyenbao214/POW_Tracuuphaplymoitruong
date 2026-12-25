@@ -1,0 +1,434 @@
+{
+ "nguon": "diem_a: NQ 66.19/2026/NQ-CP, Phụ lục IX, phần A, Mục VII khoản 1 điểm a. nguong_lon: Nghị định 48/2026, Phụ lục II, Cột 3. phu_luc_xvi: Phụ lục XVI Nghị định 08/2022, bản sửa bởi Nghị định 05/2025.",
+ "loai_hinh": [
+  {
+   "id": "khoang_san_doc_hai",
+   "ten": "Làm giàu, chế biến khoáng sản độc hại, khoáng sản kim loại; chế biến khoáng sản có sử dụng hóa chất độc",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn quặng nguyên liệu/năm",
+     "tu": 200000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "thuy_tinh",
+   "ten": "Sản xuất thủy tinh",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 200000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ dùng điện, khí, dầu DO và không có công đoạn tinh chế silic"
+  },
+  {
+   "id": "kim_loai_tu_quang",
+   "ten": "Sản xuất kim loại có sử dụng nguyên liệu từ quặng",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 300000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "kim_loai_khac",
+   "ten": "Sản xuất kim loại không dùng quặng",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 300000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ cán, kéo, đúc từ phôi nguyên liệu"
+  },
+  {
+   "id": "giay_co_bot",
+   "ten": "Sản xuất giấy có công đoạn sản xuất bột giấy",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 50000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "giay_tai_che",
+   "ten": "Sản xuất giấy từ nguyên liệu tái chế, không sản xuất bột giấy",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 50000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "hoa_chat_vo_co",
+   "ten": "Sản xuất hóa chất vô cơ cơ bản",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 5000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu là khí công nghiệp"
+  },
+  {
+   "id": "phan_bon",
+   "ten": "Sản xuất phân bón hóa học",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 5000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ nghiền, phối trộn, ép viên, làm bóng, sấy, làm nguội, sang chiết, đóng gói"
+  },
+  {
+   "id": "bao_ve_thuc_vat",
+   "ten": "Sản xuất hóa chất bảo vệ thực vật",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 5000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ phối trộn, sang chiết, đóng gói"
+  },
+  {
+   "id": "det_nhuom",
+   "ten": "Sản xuất vải, sợi, dệt may có công đoạn nhuộm",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "m²/năm",
+     "tu": 50000000
+    },
+    {
+     "don_vi": "tấn sợi/năm",
+     "tu": 10000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "det_giat_mai",
+   "ten": "Sản xuất vải, sợi, dệt may có giặt mài hoặc nấu sợi, không nhuộm",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "m²/năm",
+     "tu": 50000000
+    },
+    {
+     "don_vi": "tấn sợi/năm",
+     "tu": 10000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "thuoc_da",
+   "ten": "Sản xuất da có công đoạn thuộc da; thuộc da",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 10000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "dau_khi",
+   "ten": "Khai thác dầu thô, khí đốt tự nhiên",
+   "diem_a": false,
+   "nguong_lon": null,
+   "ghi_chu": "Không phải ĐTM theo phần loại trừ của Mục VI khoản 1"
+  },
+  {
+   "id": "loc_hoa_dau",
+   "ten": "Lọc, hóa dầu",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 1000000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "nhiet_dien_than",
+   "ten": "Nhiệt điện than",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "MW",
+     "tu": 600
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "than_coc",
+   "ten": "Sản xuất than cốc",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 100000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "khi_tu_than",
+   "ten": "Sản xuất khí đốt từ than đá",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "m³ khí/giờ",
+     "tu": 50000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "xu_ly_chat_thai_ran",
+   "ten": "Dịch vụ xử lý chất thải rắn sinh hoạt, công nghiệp thông thường",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn/ngày",
+     "tu": 500
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "tai_che_chat_thai_ran",
+   "ten": "Dịch vụ chỉ tái chế chất thải rắn sinh hoạt, công nghiệp thông thường",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn/ngày",
+     "tu": 500
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "pha_do_tau",
+   "ten": "Phá dỡ tàu biển đã qua sử dụng",
+   "diem_a": false,
+   "nguong_lon": "tat_ca",
+   "ghi_chu": "Mọi công suất đều là lớn"
+  },
+  {
+   "id": "ma_kim_loai",
+   "ten": "Sản xuất sản phẩm có công đoạn mạ kim loại",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 10000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ làm sạch bề mặt mà không mạ. Điện tử và thiết bị điện có mục riêng"
+  },
+  {
+   "id": "pin_ac_quy",
+   "ten": "Sản xuất pin, ắc quy",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 600
+    },
+    {
+     "don_vi": "kWh/năm",
+     "tu": 200000
+    }
+   ],
+   "ghi_chu": "Khi có sản xuất điện cực, bản cực, chất điện phân hoặc phần tử pin"
+  },
+  {
+   "id": "xi_mang",
+   "ten": "Sản xuất xi măng có công đoạn sản xuất clinker",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 1200000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "mu_cao_su",
+   "ten": "Chế biến mủ cao su",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 15000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "tinh_bot_san_bot_ngot",
+   "ten": "Sản xuất tinh bột sắn, bột ngọt",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 10000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "bia_nuoc_ngot_ruou",
+   "ten": "Sản xuất bia, nước giải khát có gas, rượu",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "lít sản phẩm/năm",
+     "tu": 30000000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ pha chế rượu từ cồn"
+  },
+  {
+   "id": "con_cong_nghiep",
+   "ten": "Sản xuất cồn công nghiệp",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "lít sản phẩm/năm",
+     "tu": 2000000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "duong_mia",
+   "ten": "Sản xuất đường từ mía",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 100000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "thuy_san",
+   "ten": "Chế biến thủy sản",
+   "diem_a": true,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 20000
+    }
+   ],
+   "ghi_chu": "Không chọn nếu chỉ bảo quản"
+  },
+  {
+   "id": "giet_mo",
+   "ten": "Giết mổ gia súc, gia cầm",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "gia súc/ngày",
+     "tu": 1000
+    },
+    {
+     "don_vi": "gia cầm/ngày",
+     "tu": 10000
+    }
+   ],
+   "ghi_chu": null
+  },
+  {
+   "id": "chan_nuoi_gia_suc",
+   "ten": "Chăn nuôi gia súc",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "đơn vị vật nuôi",
+     "tu": 3000
+    }
+   ],
+   "ghi_chu": "Tính theo thời điểm nuôi nhiều nhất"
+  },
+  {
+   "id": "dien_tu",
+   "ten": "Sản xuất sản phẩm điện tử, máy vi tính, thiết bị quang học",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "sản phẩm/năm",
+     "tu": 50000000
+    }
+   ],
+   "ghi_chu": "Khi có mạ, phủ màu, làm sạch bằng hóa chất độc, hoặc gia công, sửa chữa hàng công nghệ thông tin đã qua sử dụng cho thương nhân nước ngoài"
+  },
+  {
+   "id": "thiet_bi_dien",
+   "ten": "Sản xuất thiết bị điện",
+   "diem_a": false,
+   "nguong_lon": [
+    {
+     "don_vi": "tấn sản phẩm/năm",
+     "tu": 50000
+    }
+   ],
+   "ghi_chu": "Khi có mạ, phủ màu, làm sạch bằng hóa chất độc"
+  },
+  {
+   "id": "ha_tang_khu_cum",
+   "ten": "Hạ tầng khu sản xuất, kinh doanh, dịch vụ tập trung, cụm công nghiệp",
+   "diem_a": true,
+   "nguong_lon": null,
+   "ghi_chu": null
+  },
+  {
+   "id": "khac",
+   "ten": "Loại hình khác, hoặc rơi vào trường hợp 'không chọn' ở trên",
+   "diem_a": false,
+   "nguong_lon": null,
+   "ghi_chu": null
+  }
+ ],
+ "phu_luc_xvi": [
+  "Đào tạo, tư vấn, chuyển giao công nghệ, dạy nghề, cung cấp thông tin, tiếp thị, xúc tiến đầu tư và thương mại",
+  "Sản xuất, trình chiếu, phát hành chương trình truyền hình, phim; hoạt động truyền hình, ghi âm, xuất bản âm nhạc",
+  "Dịch vụ thương mại, buôn bán lưu động, không có địa điểm cố định",
+  "Buôn bán hàng tiêu dùng, đồ gia dụng, diện tích xây dựng dưới 200 m²",
+  "Dịch vụ ăn uống, diện tích xây dựng nhà hàng dưới 200 m²",
+  "Sửa chữa, bảo dưỡng đồ gia dụng quy mô cá nhân, hộ gia đình",
+  "Photocopy, truy cập internet, trò chơi điện tử",
+  "Canh tác nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, chăn nuôi quy mô cá nhân, hộ gia đình",
+  "Trồng khảo nghiệm thực vật dưới 1 ha",
+  "Xây dựng nhà ở cá nhân, hộ gia đình",
+  "Nuôi trồng thủy sản trên biển, sông, suối, hồ chứa"
+ ]
+}

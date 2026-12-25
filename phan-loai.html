@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân loại thủ tục – Pow</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h1>Phân loại thủ tục môi trường</h1>
+      <p class="lead">
+        Khung biểu mẫu 6 bước tạm. Logic pháp lý và dữ liệu ngành sẽ được nối ở bước tiếp theo.
+      </p>
+    </section>
+
+    <section id="phan-loai-form-card" class="card section">
+      <div class="step-bar">
+        <span id="step-label" class="step-label">Bước 1/6</span>
+        <div class="step-progress" aria-hidden="true">
+          <div id="step-progress-fill" class="step-progress-fill" style="width: 17%;"></div>
+        </div>
+      </div>
+
+      <form class="form-stack" onsubmit="return false;">
+        <div class="form-group" data-step="1">
+          <h2>Bước 1: Tình trạng và giai đoạn dự án (mẫu)</h2>
+          <p class="muted">Ô chọn tạm để kiểm tra giao diện từng bước.</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="buoc1" value="moi" checked>
+              <span>Dự án đầu tư mới (mẫu)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="buoc1" value="mo-rong">
+              <span>Dự án mở rộng / nâng công suất (mẫu)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" data-step="2" hidden>
+          <h2>Bước 2: Loại hình sản xuất, kinh doanh, dịch vụ (mẫu)</h2>
+          <label class="form-label" for="tam-nganh">Nhóm loại hình (tạm)</label>
+          <select id="tam-nganh" class="form-select">
+            <option value="tam-1">Loại hình mẫu A</option>
+            <option value="tam-2">Loại hình mẫu B</option>
+          </select>
+        </div>
+
+        <div class="form-group" data-step="3" hidden>
+          <h2>Bước 3: Quy mô, công suất, diện tích (mẫu)</h2>
+          <label class="form-label" for="tam-quy-mo">Quy mô dự án (tạm)</label>
+          <div class="input-with-unit">
+            <input id="tam-quy-mo" class="form-input" type="number" min="0" placeholder="0">
+            <span class="input-unit">đơn vị mẫu</span>
+          </div>
+        </div>
+
+        <div class="form-group" data-step="4" hidden>
+          <h2>Bước 4: Yếu tố nhạy cảm về môi trường (mẫu)</h2>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="buoc4" value="khong" checked>
+              <span>Không có yếu tố nhạy cảm (mẫu)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="buoc4" value="co">
+              <span>Có yếu tố nhạy cảm về môi trường (mẫu)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" data-step="5" hidden>
+          <h2>Bước 5: Phát sinh chất thải (mẫu)</h2>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="buoc5" value="duoi" checked>
+              <span>Dưới ngưỡng phải cấp phép (mẫu)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="buoc5" value="vuot">
+              <span>Đạt ngưỡng phát sinh chất thải (mẫu)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" data-step="6" hidden>
+          <h2>Bước 6: Trường hợp miễn Đăng ký môi trường (mẫu)</h2>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="buoc6" value="khong" checked>
+              <span>Không thuộc diện miễn ĐKMT (mẫu)</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="buoc6" value="co">
+              <span>Thuộc diện miễn ĐKMT (mẫu)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-back" class="btn btn-ghost" type="button" disabled>Quay lại</button>
+          <button id="btn-next" class="btn btn-primary" type="button">Tiếp tục</button>
+          <button id="btn-reset" class="btn btn-secondary" type="button">Nhập lại từ đầu</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="phan-loai-ket-qua" class="card section result-block" hidden>
+      <h2>Kết quả phân loại (khung mẫu)</h2>
+      <p><strong>Thủ tục cần thực hiện:</strong> Đánh giá tác động môi trường (ĐTM) (mẫu)</p>
+      <p><strong>Thời điểm và nơi nộp:</strong> Trước khi triển khai xây dựng, nộp tại cơ quan có thẩm quyền (mẫu).</p>
+
+      <div class="section">
+        <h3>Bảng thẩm quyền (mẫu)</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cơ quan</th>
+              <th>Trường hợp áp dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Cơ quan">Cơ quan mẫu A</td>
+              <td data-label="Trường hợp áp dụng">Dự án thuộc nhóm mẫu A.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Lý do:</strong> Đây là nội dung khung tạm để kiểm tra thứ tự hiển thị kết quả.</p>
+      <p><strong>Căn cứ:</strong> Điều khoản pháp lý mẫu (sẽ nối logic từ <code>LOGIC_PHAP_LY.md</code>).</p>
+      <p><strong>Ngày lập hồ sơ:</strong> 25/12/2026</p>
+      <p><strong>Ghi chú:</strong> Chưa kết nối dữ liệu ngành và bộ kiểm thử.</p>
+      <p><a href="thu-tuc.html?id=dtm">Xem chi tiết thủ tục ĐTM →</a></p>
+
+      <div class="notice-warning">
+        Công cụ tham khảo, không thay thế người có chuyên môn hoặc cơ quan nhà nước.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/trang/phan-loai.js"></script>
+</body>
+</html>

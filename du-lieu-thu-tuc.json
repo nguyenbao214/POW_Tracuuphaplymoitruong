@@ -1,0 +1,104 @@
+[
+  {
+    "id": "dtm",
+    "ten": "Đánh giá tác động môi trường (ĐTM)",
+    "tom_tat": "Dự báo tác động và biện pháp bảo vệ môi trường của dự án, được cơ quan nhà nước thẩm định trước khi phê duyệt dự án.",
+    "can_cu": "Đối tượng: Nghị quyết 66.19/2026/NQ-CP, Phụ lục IX, phần A, Mục VI. Thẩm quyền và thời hạn: phần B, Mục I của phụ lục đó (hiệu lực từ 1/7/2026). Trình tự: Điều 13a, 13b, 13c, 13d Thông tư 02/2022/TT-BTNMT, bổ sung bởi Thông tư 09/2026/TT-BNNMT.",
+    "tham_quyen": [
+      {
+        "co_quan": "Bộ Nông nghiệp và Môi trường",
+        "truong_hop": "Nhà máy điện hạt nhân; dự án có xây dựng do Quốc hội, Thủ tướng quyết định hoặc chấp thuận chủ trương đầu tư và dùng đất, mặt nước hoặc chuyển mục đích sử dụng tại rừng đặc dụng, rừng tự nhiên, rừng phòng hộ, khu bảo tồn thiên nhiên, khu bảo vệ nguồn lợi thủy sản, đất ngập nước quan trọng, vùng lõi khu dự trữ sinh quyển hoặc di sản thiên nhiên thế giới; dự án có xây dựng dùng từ 300 ha đất, mặt nước hoặc từ 60 ha khu vực biển (trừ dự án đầu tư công, thủy điện không do Quốc hội, Thủ tướng quyết định hoặc chấp thuận chủ trương); khai thác khoáng sản nhóm I do Bộ cấp phép"
+      },
+      {
+        "co_quan": "Bộ Quốc phòng, Bộ Công an",
+        "truong_hop": "Dự án thuộc bí mật nhà nước về quốc phòng, an ninh"
+      },
+      {
+        "co_quan": "Chủ tịch UBND cấp tỉnh",
+        "truong_hop": "Các dự án còn lại trên địa bàn"
+      }
+    ],
+    "ho_so": [
+      "Văn bản đề nghị thẩm định báo cáo ĐTM (Mẫu số 02)",
+      "Báo cáo ĐTM của dự án (Mẫu số 04)"
+    ],
+    "quy_trinh": [
+      "Chủ dự án tham vấn các đối tượng theo Điều 33 Luật Bảo vệ môi trường và hoàn thiện báo cáo ĐTM",
+      "Nộp hồ sơ trực tiếp, qua bưu chính công ích hoặc dịch vụ công trực tuyến",
+      "Cơ quan thẩm định lập hội đồng; dự án đầu tư công đặc biệt thì lấy ý kiến chuyên gia",
+      "Khảo sát thực tế khu vực dự án, trừ trường hợp không phải khảo sát",
+      "Họp hội đồng và thông báo kết quả thẩm định bằng văn bản",
+      "Chủ dự án chỉnh sửa, bổ sung nếu được yêu cầu, trong vòng 12 tháng",
+      "Cơ quan thẩm định ra quyết định phê duyệt, hoặc trả lời bằng văn bản và nêu lý do nếu không phê duyệt"
+    ],
+    "thoi_han": "Thẩm định: không quá 30 ngày nếu thuộc thẩm quyền cấp Bộ, 20 ngày nếu thuộc Chủ tịch UBND cấp tỉnh, 10 ngày với dự án đầu tư công đặc biệt. Phê duyệt: trong 15 ngày từ khi nhận báo cáo đã chỉnh sửa, hoặc 7 ngày từ phiên họp hội đồng (hoặc khi kết thúc lấy ý kiến chuyên gia) nếu không phải chỉnh sửa.",
+    "mau_van_ban": "Mẫu số 02, Phụ lục II Thông tư 02/2022/TT-BTNMT (bản thay thế tại Thông tư 09/2026/TT-BNNMT). Mẫu số 04, bản thay thế tại Phụ lục V Thông tư 22/2026/TT-BNNMT.",
+    "cap_nhat": "2026-12-22"
+  },
+  {
+    "id": "gpmt",
+    "ten": "Giấy phép môi trường (GPMT)",
+    "tom_tat": "Giấy phép cho dự án, cơ sở xả nước thải, khí thải vượt ngưỡng, xử lý chất thải nguy hại hoặc nhập khẩu phế liệu làm nguyên liệu.",
+    "can_cu": "Đối tượng: Nghị quyết 66.19/2026/NQ-CP, Phụ lục IX, phần A, Mục VII khoản 1 và 2. Thẩm quyền: phần B, Mục II của phụ lục đó (hiệu lực từ 1/7/2026). Hồ sơ, trình tự: Điều 18a, 18b, 18c Thông tư 02/2022/TT-BTNMT, bổ sung bởi Thông tư 09/2026/TT-BNNMT.",
+    "tham_quyen": [
+      {
+        "co_quan": "Bộ Nông nghiệp và Môi trường",
+        "truong_hop": "Dịch vụ tái chế, xử lý chất thải nguy hại hoạt động trên từ 2 tỉnh; cơ sở nhập khẩu phế liệu làm nguyên liệu sản xuất"
+      },
+      {
+        "co_quan": "Bộ Quốc phòng, Bộ Công an",
+        "truong_hop": "Dự án, cơ sở thuộc bí mật nhà nước về quốc phòng, an ninh"
+      },
+      {
+        "co_quan": "Chủ tịch UBND cấp tỉnh",
+        "truong_hop": "Các đối tượng còn lại"
+      }
+    ],
+    "ho_so": [
+      "Văn bản đề nghị cấp giấy phép môi trường (Mẫu số 22a)",
+      "Báo cáo đề xuất cấp giấy phép môi trường (Mẫu số 22b, 22c hoặc 22d tùy trường hợp)",
+      "Bản sao báo cáo nghiên cứu khả thi hoặc tài liệu tương đương; không cần nếu đã có quyết định phê duyệt kết quả thẩm định ĐTM"
+    ],
+    "quy_trinh": [
+      "Dự án phải ĐTM: nộp sau khi hoàn thành công trình có phát sinh chất thải và công trình bảo vệ môi trường kèm theo. Dự án không phải ĐTM: chủ dự án tự chọn thời điểm khi đủ hồ sơ; nếu đang xây dựng và đã có thủ tục môi trường thì nộp trước khi vận hành",
+      "Nộp hồ sơ trực tiếp, qua bưu chính công ích hoặc dịch vụ công trực tuyến và nộp phí thẩm định",
+      "Cơ quan cấp phép công khai báo cáo đề xuất và lấy ý kiến các bên khi thuộc trường hợp phải lấy",
+      "Thẩm định qua hội đồng thẩm định, hoặc đoàn kiểm tra với cơ sở đang hoạt động",
+      "Chủ dự án chỉnh sửa, bổ sung nếu được yêu cầu, tối đa 12 tháng",
+      "Cơ quan có thẩm quyền cấp giấy phép, hoặc trả hồ sơ và nêu lý do"
+    ],
+    "thoi_han": "Không quá 32 ngày nếu thuộc Bộ Nông nghiệp và Môi trường, 30 ngày nếu thuộc Chủ tịch UBND cấp tỉnh, tính từ khi nhận đủ hồ sơ hợp lệ. 15 ngày với dự án không phải vận hành thử nghiệm công trình xử lý chất thải, làm trực tuyến theo yêu cầu của chủ dự án. Điều chỉnh giấy phép: 15 ngày.",
+    "mau_van_ban": "Phụ lục II Thông tư 02/2022/TT-BTNMT, bổ sung bởi Thông tư 09/2026/TT-BNNMT: Mẫu số 22a (văn bản đề nghị), 22b (dự án đã có quyết định phê duyệt ĐTM), 22c (dự án không phải ĐTM), 22d (cơ sở đang hoạt động), 22đ (điều chỉnh giấy phép).",
+    "cap_nhat": "2026-12-22"
+  },
+  {
+    "id": "dkmt",
+    "ten": "Đăng ký môi trường (ĐKMT)",
+    "tom_tat": "Chủ dự án, cơ sở tự khai chất thải phát sinh, phương án quản lý và cam kết bảo vệ môi trường khi không thuộc diện phải có giấy phép môi trường.",
+    "can_cu": "Điều 49 Luật Bảo vệ môi trường 2020 (khoản 2 và khoản 8 sửa bởi Luật 146/2025/QH15); Điều 32 và Phụ lục XVI Nghị định 08/2022/NĐ-CP (sửa bởi Nghị định 05/2025 và 48/2026); Nghị quyết 66.19/2026/NQ-CP, Phụ lục IX, phần A, Mục VI khoản 2 và Mục VII khoản 3.",
+    "tham_quyen": [
+      {
+        "co_quan": "UBND cấp tỉnh",
+        "truong_hop": "Nước thải phải xử lý từ 50 m³/ngày hoặc bụi, khí thải phải xử lý từ 20.000 m³/giờ"
+      },
+      {
+        "co_quan": "UBND cấp xã",
+        "truong_hop": "Các trường hợp còn lại; dự án trên từ 2 xã được chọn một xã"
+      }
+    ],
+    "ho_so": [
+      "Văn bản đăng ký môi trường (Mẫu số 47)",
+      "Bản sao quyết định phê duyệt kết quả thẩm định ĐTM, nếu có"
+    ],
+    "quy_trinh": [
+      "Kiểm tra có thuộc trường hợp không phải đăng ký môi trường không",
+      "Xác định nơi nộp theo lưu lượng nước thải, khí thải",
+      "Điền Mẫu số 47 và nộp trực tiếp, qua bưu điện hoặc dịch vụ công trực tuyến",
+      "Cơ quan tiếp nhận và cập nhật vào cơ sở dữ liệu môi trường",
+      "Đăng ký lại trước khi thay đổi nội dung đã đăng ký"
+    ],
+    "thoi_han": "Dự án không phải ĐTM: đăng ký trước khi triển khai thi công xây dựng. Dự án phải ĐTM nhưng không phải có giấy phép môi trường: trước khi vận hành chính thức. Điều 49 Luật Bảo vệ môi trường không nêu số ngày giải quyết.",
+    "mau_van_ban": "Mẫu số 47, Phụ lục II Thông tư 02/2022/TT-BTNMT, sửa bởi Thông tư 07/2025/TT-BTNMT. Mẫu ghi nơi nhận là UBND cấp xã; nếu thuộc diện nộp cấp tỉnh thì sửa phần Kính gửi.",
+    "cap_nhat": "2026-12-22"
+  }
+]

@@ -1,0 +1,1130 @@
+{
+ "ghi_chu": "Trường không ghi trong dau_vao của phan_loai lấy giá trị mặc định ở LOGIC_PHAP_LY.md mục 2a. dkmt = null nghĩa là không xét vì đã phải GPMT. Sai số phat_thai: 0,01 tấn.",
+ "phan_loai": [
+  {
+   "so": 1,
+   "mo_ta": "Thủy sản 5.000 tấn/năm, CN 80, SH 10",
+   "dau_vao": {
+    "loai_hinh": "thuy_san",
+    "cong_suat": {
+     "gia_tri": 5000,
+     "don_vi": "tấn sản phẩm/năm"
+    },
+    "nuoc_cn": 80,
+    "nuoc_sh": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 2,
+   "mo_ta": "Thủy sản 20.000 tấn/năm, CN 300",
+   "dau_vao": {
+    "loai_hinh": "thuy_san",
+    "cong_suat": {
+     "gia_tri": 20000,
+     "don_vi": "tấn sản phẩm/năm"
+    },
+    "nuoc_cn": 300
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 3,
+   "mo_ta": "Khu dân cư 15 ha, SH 500, rác 3.000 kg/ngày",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "ha_dat": 15,
+    "nuoc_sh": 500,
+    "rac_sinh_hoat": 3000
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 4,
+   "mo_ta": "Như ca 3, nằm trong đô thị (không có ô nhập đô thị, kết quả không đổi)",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "ha_dat": 15,
+    "nuoc_sh": 500,
+    "rac_sinh_hoat": 3000
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 5,
+   "mo_ta": "Văn phòng SH 2, rác 20 kg/ngày, quản lý đúng quy định",
+   "dau_vao": {
+    "nuoc_sh": 2,
+    "rac_sinh_hoat": 20,
+    "quan_ly_dung": true
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": false,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 6,
+   "mo_ta": "SH 30, CN 40, khí 8.000 m³/giờ",
+   "dau_vao": {
+    "nuoc_sh": 30,
+    "nuoc_cn": 40,
+    "khi_thai": 8000
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 7,
+   "mo_ta": "Khu nghỉ dưỡng 60 ha, SH 200",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "ha_dat": 60,
+    "nuoc_sh": 200
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "d"
+    ],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 8,
+   "mo_ta": "Khu công nghiệp 200 ha, xử lý nước thải riêng, CN 2.000",
+   "dau_vao": {
+    "loai_hinh": "ha_tang_khu_cum",
+    "co_xay_dung": true,
+    "ha_dat": 200,
+    "nuoc_cn": 2000
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 9,
+   "mo_ta": "Thủy tinh 200.000 tấn/năm, CN 20",
+   "dau_vao": {
+    "loai_hinh": "thuy_tinh",
+    "cong_suat": {
+     "gia_tri": 200000,
+     "don_vi": "tấn sản phẩm/năm"
+    },
+    "nuoc_cn": 20
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "g"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 10,
+   "mo_ta": "Nhuộm, CN 100",
+   "dau_vao": {
+    "loai_hinh": "det_nhuom",
+    "cong_suat": {
+     "gia_tri": 1000,
+     "don_vi": "m²/năm"
+    },
+    "nuoc_cn": 100
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 11,
+   "mo_ta": "Nhuộm, CN 99",
+   "dau_vao": {
+    "loai_hinh": "det_nhuom",
+    "cong_suat": {
+     "gia_tri": 1000,
+     "don_vi": "m²/năm"
+    },
+    "nuoc_cn": 99
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 12,
+   "mo_ta": "Loại khác, CN 149",
+   "dau_vao": {
+    "nuoc_cn": 149
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 13,
+   "mo_ta": "Loại khác, CN 150",
+   "dau_vao": {
+    "nuoc_cn": 150
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 14,
+   "mo_ta": "Có xây dựng, 0,2 ha rừng tự nhiên, SH 3, rác 20 kg/ngày, quản lý đúng quy định",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "khu_nhay_cam": {
+     "rung_tu_nhien_phong_ho": 0.2
+    },
+    "nuoc_sh": 3,
+    "rac_sinh_hoat": 20,
+    "quan_ly_dung": true
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "b"
+    ],
+    "dkmt": false,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 15,
+   "mo_ta": "SH 10",
+   "dau_vao": {
+    "nuoc_sh": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 16,
+   "mo_ta": "Hồ sơ ngày 1/3/2027",
+   "dau_vao": {
+    "ngay": "2027-03-01"
+   },
+   "ket_qua": {
+    "trong_pham_vi": false
+   }
+  },
+  {
+   "so": 17,
+   "mo_ta": "Như ca 9, trong khu công nghiệp có hạ tầng đã duyệt ĐTM",
+   "dau_vao": {
+    "loai_hinh": "thuy_tinh",
+    "cong_suat": {
+     "gia_tri": 200000,
+     "don_vi": "tấn sản phẩm/năm"
+    },
+    "nuoc_cn": 20,
+    "trong_khu_da_duyet": true
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 18,
+   "mo_ta": "Nuôi tôm bán thâm canh trên đất liền, có xây dựng, 60 ha, CN 10",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "ha_dat": 60,
+    "nuoi_trong": "ban_tham_canh",
+    "nuoc_cn": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "d"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 19,
+   "mo_ta": "Như ca 18, nuôi quảng canh",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "ha_dat": 60,
+    "nuoi_trong": "khac",
+    "nuoc_cn": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 20,
+   "mo_ta": "Phá dỡ tàu biển, CN 20",
+   "dau_vao": {
+    "loai_hinh": "pha_do_tau",
+    "nuoc_cn": 20
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "g"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 21,
+   "mo_ta": "Hồ sơ ngày 17/5/2026",
+   "dau_vao": {
+    "ngay": "2026-05-17"
+   },
+   "ket_qua": {
+    "trong_pham_vi": false
+   }
+  },
+  {
+   "so": 22,
+   "mo_ta": "Xử lý chất thải nguy hại, không có nước thải",
+   "dau_vao": {
+    "xu_ly_ctnh": true
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 23,
+   "mo_ta": "Nhập khẩu phế liệu làm nguyên liệu, SH 5",
+   "dau_vao": {
+    "nhap_phe_lieu": true,
+    "nuoc_sh": 5
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 24,
+   "mo_ta": "Khí thải 100.000 m³/giờ",
+   "dau_vao": {
+    "khi_thai": 100000
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 25,
+   "mo_ta": "Khí thải 99.999 m³/giờ",
+   "dau_vao": {
+    "khi_thai": 99999
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 26,
+   "mo_ta": "Khí thải 20.000 m³/giờ, SH 6",
+   "dau_vao": {
+    "khi_thai": 20000,
+    "nuoc_sh": 6
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 27,
+   "mo_ta": "Khí thải 19.999 m³/giờ, SH 6",
+   "dau_vao": {
+    "khi_thai": 19999,
+    "nuoc_sh": 6
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 28,
+   "mo_ta": "Lò phản ứng hạt nhân nghiên cứu, SH 10",
+   "dau_vao": {
+    "hat_nhan": true,
+    "nuoc_sh": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "a"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 29,
+   "mo_ta": "Lấn biển, SH 10",
+   "dau_vao": {
+    "lan_bien": true,
+    "nuoc_sh": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "c"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 30,
+   "mo_ta": "Khai thác khoáng sản, CN 150",
+   "dau_vao": {
+    "khai_thac_khoang_san": true,
+    "nuoc_cn": 150
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": true,
+    "dtm": [
+     "đ"
+    ],
+    "dkmt": null,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 31,
+   "mo_ta": "Hạ tầng cụm công nghiệp dùng chung xử lý nước thải với khu khác, SH 10",
+   "dau_vao": {
+    "loai_hinh": "ha_tang_khu_cum",
+    "co_xay_dung": true,
+    "ha_dat": 60,
+    "chung_xu_ly_nuoc": true,
+    "nuoc_sh": 10
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "e"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 32,
+   "mo_ta": "Có xây dựng, 1 ha rừng phòng hộ, dự án chỉ để bảo vệ rừng, SH 6",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "khu_nhay_cam": {
+     "rung_tu_nhien_phong_ho": 1
+    },
+    "ngoai_le_diem_b": true,
+    "nuoc_sh": 6
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 33,
+   "mo_ta": "Quán ăn dưới 200 m² (Phụ lục XVI), SH 8",
+   "dau_vao": {
+    "thuoc_phu_luc_xvi": true,
+    "nuoc_sh": 8
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": false,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 34,
+   "mo_ta": "Chất thải nguy hại 20 kg/tháng, quản lý đúng quy định",
+   "dau_vao": {
+    "ctnh": {
+     "gia_tri": 20,
+     "don_vi": "kg/thang"
+    },
+    "quan_ly_dung": true
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 35,
+   "mo_ta": "Chất thải nguy hại 239 kg/năm, quản lý đúng quy định",
+   "dau_vao": {
+    "ctnh": {
+     "gia_tri": 239,
+     "don_vi": "kg/nam"
+    },
+    "quan_ly_dung": true
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": false,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 36,
+   "mo_ta": "SH 2, rác 20 kg/ngày, không quản lý đúng quy định",
+   "dau_vao": {
+    "nuoc_sh": 2,
+    "rac_sinh_hoat": 20,
+    "quan_ly_dung": false
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 37,
+   "mo_ta": "Đầu tư công khẩn cấp, 60 ha, CN 200",
+   "dau_vao": {
+    "dau_tu_cong_khan_cap": true,
+    "co_xay_dung": true,
+    "ha_dat": 60,
+    "nuoc_cn": 200
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 38,
+   "mo_ta": "Không phát sinh chất thải",
+   "dau_vao": {},
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": false,
+    "noi_nop": null,
+    "thoi_diem": null
+   }
+  },
+  {
+   "so": 39,
+   "mo_ta": "Khu bảo tồn thiên nhiên 0,49 ha, có xây dựng, SH 6",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "khu_nhay_cam": {
+     "bao_ton_thien_nhien": 0.49
+    },
+    "nuoc_sh": 6
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_thi_cong"
+   }
+  },
+  {
+   "so": 40,
+   "mo_ta": "Rừng đặc dụng 0,01 ha, chỉ chuyển mục đích sử dụng đất, SH 6",
+   "dau_vao": {
+    "chuyen_muc_dich": true,
+    "khu_nhay_cam": {
+     "rung_dac_dung": 0.01
+    },
+    "nuoc_sh": 6
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "b"
+    ],
+    "dkmt": true,
+    "noi_nop": "xa",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 41,
+   "mo_ta": "Lấn biển và dùng 12 ha khu vực biển, có xây dựng, SH 60",
+   "dau_vao": {
+    "co_xay_dung": true,
+    "lan_bien": true,
+    "ha_bien": 12,
+    "nuoc_sh": 60
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "c",
+     "d"
+    ],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  },
+  {
+   "so": 42,
+   "mo_ta": "Sản xuất sợi có nhuộm 10.000 tấn/năm, CN 50",
+   "dau_vao": {
+    "loai_hinh": "det_nhuom",
+    "cong_suat": {
+     "gia_tri": 10000,
+     "don_vi": "tấn sợi/năm"
+    },
+    "nuoc_cn": 50
+   },
+   "ket_qua": {
+    "trong_pham_vi": true,
+    "gpmt": false,
+    "dtm": [
+     "g"
+    ],
+    "dkmt": true,
+    "noi_nop": "tinh",
+    "thoi_diem": "truoc_van_hanh"
+   }
+  }
+ ],
+ "phat_thai": [
+  {
+   "ma": "E1",
+   "mo_ta": "Diesel lò hơi 10.000 lít",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 10000,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 26.8527,
+    "scope2": 0.0,
+    "tong": 26.8527,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E2",
+   "mo_ta": "Diesel xe 10.000 lít",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 10000,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 27.1777,
+    "scope2": 0.0,
+    "tong": 27.1777,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E3",
+   "mo_ta": "LPG công nghiệp 1.000 kg",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 1000,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 2.9872,
+    "scope2": 0.0,
+    "tong": 2.9872,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E4",
+   "mo_ta": "Xăng khoáng 1.000 lít",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 1000,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 2.3299,
+    "scope2": 0.0,
+    "tong": 2.3299,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E5",
+   "mo_ta": "Xăng E10 1.000 lít",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 1000,
+    "loai_xang": "e10",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 2.0969,
+    "scope2": 0.0,
+    "tong": 2.0969,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E6",
+   "mo_ta": "Điện 100.000 kWh, hệ số 2024",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 100000,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 0.0,
+    "scope2": 61.87,
+    "tong": 61.87,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E7",
+   "mo_ta": "E1 + E6",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 10000,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 100000,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 26.8527,
+    "scope2": 61.87,
+    "tong": 88.7227,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E8",
+   "mo_ta": "Nhập -5 lít",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": -5,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "loi": true
+   }
+  },
+  {
+   "ma": "E9",
+   "mo_ta": "Mọi ô trống hoặc bằng 0",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "loi": true
+   }
+  },
+  {
+   "ma": "E10",
+   "mo_ta": "Điện 100.000 kWh, năm 2023",
+   "dau_vao": {
+    "nam": 2023,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 100000,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 0.0,
+    "scope2": 65.92,
+    "tong": 65.92,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E11",
+   "mo_ta": "Điện 100.000 kWh, năm 2026: dùng hệ số 2024 kèm ghi chú",
+   "dau_vao": {
+    "nam": 2026,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 100000,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 0.0,
+    "scope2": 61.87,
+    "tong": 61.87,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": true
+   }
+  },
+  {
+   "ma": "E12",
+   "mo_ta": "Năm 2022",
+   "dau_vao": {
+    "nam": 2022,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 100000,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "loi": true
+   }
+  },
+  {
+   "ma": "E13",
+   "mo_ta": "Diesel lò hơi 10.000 lít, khối lượng riêng tự nhập 0,85",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 10000,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.85,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 27.1724,
+    "scope2": 0.0,
+    "tong": 27.1724,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E14",
+   "mo_ta": "Tổng ngay dưới 3.000 tấn: hiện 3.000,00 nhưng không nhắc",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 4848870,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 0.0,
+    "scope2": 2999.9959,
+    "tong": 2999.9959,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E15",
+   "mo_ta": "Tổng ngay trên 3.000 tấn: có nhắc",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 4848900,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 0.0,
+    "scope2": 3000.0144,
+    "tong": 3000.0144,
+    "nhac_kiem_ke": true,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E16",
+   "mo_ta": "LPG thương mại 1.000 kg",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 0,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 1000,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0.84,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "scope1": 2.9925,
+    "scope2": 0.0,
+    "tong": 2.9925,
+    "nhac_kiem_ke": false,
+    "ghi_chu_nam": false
+   }
+  },
+  {
+   "ma": "E17",
+   "mo_ta": "Khối lượng riêng bằng 0",
+   "dau_vao": {
+    "nam": 2024,
+    "do_co_dinh_lit": 100,
+    "do_xe_lit": 0,
+    "xang_lit": 0,
+    "loai_xang": "khoang",
+    "lpg_cn_kg": 0,
+    "lpg_tm_kg": 0,
+    "dien_kwh": 0,
+    "khoi_luong_rieng_do": 0,
+    "khoi_luong_rieng_xang": 0.74
+   },
+   "ket_qua": {
+    "loi": true
+   }
+  }
+ ]
+}

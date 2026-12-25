@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bản ước tính của tôi – Pow</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h1>Bản ước tính của tôi</h1>
+      <p class="lead">
+        Khung danh sách bản ước tính đã lưu. Dữ liệu thật trên bảng <code>estimates</code> sẽ được nạp từ Supabase ở bước sau.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="phat-thai.html">Tạo bản ước tính mới</a>
+      </div>
+    </section>
+
+    <div id="list-status-banner" class="notice-success" hidden></div>
+
+    <section class="estimate-list section" aria-label="Danh sách bản ước tính mẫu">
+      <article class="card estimate-card">
+        <div class="estimate-header">
+          <div>
+            <h3>Cơ sở sản xuất mẫu (dữ liệu tạm)</h3>
+            <p class="muted" style="margin-bottom: 0.4rem;">Năm 2026</p>
+            <p style="margin-bottom: 0;">
+              <strong>Tổng:</strong> 1.234,56 tCO₂e ·
+              <strong>Scope 1:</strong> 456,78 tCO₂e ·
+              <strong>Scope 2:</strong> 777,78 tCO₂e
+            </p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" type="button" data-toggle-detail="detail-mau-1">Xem</button>
+            <a class="btn btn-secondary" href="phat-thai.html?sua=mau-1">Sửa</a>
+            <button class="btn btn-ghost" type="button" data-delete-name="Cơ sở sản xuất mẫu">Xóa</button>
+          </div>
+        </div>
+
+        <div id="detail-mau-1" class="estimate-details" hidden>
+          <p><strong>Số liệu đã nhập (mẫu):</strong> Dầu DO, xăng, điện lưới.</p>
+          <p><strong>Scope 1:</strong> 456,78 tCO₂e · <strong>Scope 2:</strong> 777,78 tCO₂e · <strong>Tổng:</strong> 1.234,56 tCO₂e</p>
+          <p><strong>Ngày tạo:</strong> 23/12/2026 · <strong>Ngày sửa:</strong> 25/12/2026</p>
+          <p class="muted" style="margin-bottom: 0;">Câu nhắc kiểm kê sẽ hiển thị tại đây nếu cơ sở đạt ngưỡng.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="state-box section">
+      Trạng thái trống / đang tải / lỗi mạng sẽ hiển thị rõ ràng tại đây khi kết nối với Supabase.
+    </section>
+  </main>
+
+  <div id="delete-dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" hidden>
+    <div class="dialog-card">
+      <h2 id="delete-dialog-title">Xác nhận xóa</h2>
+      <p id="delete-dialog-text">Xóa bản ước tính của cơ sở này? Không thể khôi phục.</p>
+      <div class="btn-row">
+        <button id="btn-cancel-delete" class="btn btn-ghost" type="button">Hủy</button>
+        <button id="btn-confirm-delete" class="btn btn-danger" type="button">Xóa</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/trang/ban-uoc-tinh.js"></script>
+</body>
+</html>

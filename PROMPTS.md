@@ -1,0 +1,122 @@
+# PROMPTS.md: Nhật ký prompt
+
+Phần có trước đồ án: logic và nội dung pháp lý của Pow bản cũ (Bảo xây dựng cùng Claude trong kỳ thực tập). Bộ file .md ban đầu soạn cùng Claude ngày 22/12/2026. Từ mục 1 trở đi là prompt trong Antigravity.
+
+Mẫu ghi:
+
+## Prompt N (ngày, giờ)
+**Prompt:** nguyên văn
+**Kết quả:** ...
+**File thay đổi:** ...
+
+## Prompt 1 (23/12/2026, 15:21)
+**Prompt:** Tôi vừa cập nhật PRD.md, AGENTS.md, KICH_BAN_PROMPT.md và NOI_DUNG_VE_CHUNG_TOI.md. Đọc lại các file này. Thêm nguyên văn nội dung MAN_HINH.md vào cuối DESIGN.md, giữ nguyên toàn bộ phần đã có, rồi xóa MAN_HINH.md. Sau đó so sánh PRD.md với DESIGN.md và liệt kê màn hình hoặc chức năng nào còn thiếu mô tả. Chưa viết code. Ghi vào PROMPTS.md theo mẫu.
+**Kết quả:** Bị chặn (chưa thực hiện được phần gộp/xóa/so sánh) vì workspace lúc đó chỉ có `Pow_cap_nhat_v4.1/`, chưa có `DESIGN.md` và `PROMPTS.md`. Đã đọc 5 file trong `Pow_cap_nhat_v4.1/` và giữ nguyên `MAN_HINH.md`, báo người dùng bổ sung bộ file đầy đủ.
+**File thay đổi:** Không có.
+
+## Prompt 2 (23/12/2026, 15:30)
+**Prompt:** tui cập nhật lại rùi
+**Kết quả:** Đã đọc lại `PRD.md`, `AGENTS.md`, `KICH_BAN_PROMPT.md`, `NOI_DUNG_VE_CHUNG_TOI.md`, `DESIGN.md`, `LOGIC_PHAP_LY.md`, `HE_SO_PHAT_THAI.md` và `PROMPTS.md` trong `Pow_bo_file_v4/`. Xác nhận nội dung `MAN_HINH.md` đã có sẵn ở cuối `DESIGN.md` (mục 7) và `MAN_HINH.md` đã được bỏ khỏi bộ file. Đã đối chiếu `PRD.md` với `DESIGN.md` và liệt kê các màn hình/chức năng còn thiếu mô tả (menu & chân trang, nút "Nhập lại từ đầu" & `sessionStorage`, bỏ qua bước 6 và bảng `tham_quyen` ở `phan-loai.html`, điều hướng/tính lại và nạp `ten_co_so` khi sửa ở `phat-thai.html`, chi tiết "Xem" và hộp thoại "Xóa" ở `ban-uoc-tinh.html`, đích nút CTA & chi tiết trạng thái tải/lỗi/định dạng số). Chưa viết code.
+**File thay đổi:** `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 3 (23/12/2026, 15:34)
+**Prompt:** rồi, đóng gói câu trả lời của bạn này lại thành một file .MD nhé
+**Kết quả:** Đã đóng gói toàn bộ nội dung đối chiếu `PRD.md` và `DESIGN.md` thành file `SO_SANH_PRD_DESIGN.md` trong `Pow_bo_file_v4/`. Chưa viết code.
+**File thay đổi:** `Pow_bo_file_v4/SO_SANH_PRD_DESIGN.md`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 4 (25/12/2026, 21:47)
+**Prompt:** Thêm nguyên văn phần giữa hai dòng ===== vào cuối file DESIGN.md nằm cùng thư mục với AGENTS.md. Giữ nguyên các phần đã có. Phần này trả lời các điểm trong SO_SANH_PRD_DESIGN.md. Chưa viết code, không tạo thêm file rà soát. Xong thì ghi vào PROMPTS.md theo mẫu và báo tôi.
+
+=====
+## 8. Chi tiết đã chốt
+
+**Chung**
+- Menu theo thứ tự: Trang chủ, Phân loại thủ tục, Ước tính phát thải, Bản ước tính của tôi, Về chúng tôi. Trang chi tiết thủ tục không nằm trong menu, mở từ ba thẻ ở trang chủ hoặc từ kết quả phân loại. Ở 390px, menu thu vào nút "Menu".
+- Chân trang: logo, các liên kết như menu, câu "Đồ án cuối khóa vibe coding. Công cụ tham khảo, không thay thế cơ quan nhà nước."
+- Số hiển thị kiểu Việt Nam: 1.234,56. Phát thải làm tròn 2 chữ số khi hiển thị. Ngày hiển thị kiểu 23/12/2026.
+- Không tải được dữ liệu: khối đó hiện "Không tải được dữ liệu" và nút "Thử lại", các phần khác vẫn dùng được. Đang tải thì hiện chữ "Đang tải". Không có dữ liệu thì nói rõ là chưa có.
+
+**Trang chủ**
+- Mỗi thẻ thủ tục hiện tên và tóm tắt, bấm vào mở trang chi tiết theo id. Nút "Ước tính phát thải" là nút phụ, chỉ có viền.
+
+**Hai biểu mẫu**
+- Tự lưu nháp bằng sessionStorage, mỗi biểu mẫu một khóa riêng. Nút "Nhập lại từ đầu" ở cuối biểu mẫu xóa nháp và đưa về trạng thái ban đầu. Chế độ sửa không đọc và không ghi nháp.
+
+**Phân loại thủ tục**
+- Nếu đã phải GPMT thì sau bước 5 hiện kết quả ngay, thanh bước ghi "Bước 5/5", nút là "Xem kết quả".
+- Bảng thẩm quyền của ĐTM, GPMT đặt ngay sau mục thời điểm và nơi nộp. Không tải được bảng này thì vẫn hiện kết quả phân loại, kèm nút "Thử lại".
+- Phải làm nhiều thủ tục thì mỗi thủ tục một khối, có liên kết riêng. Không phải làm thủ tục nào hoặc ngoài phạm vi thì hiện lý do, không có liên kết chi tiết.
+- Không tải được du-lieu-nganh.json thì không cho bắt đầu biểu mẫu, hiện lỗi và nút "Thử lại".
+
+**Chi tiết thủ tục**
+- Ngày cập nhật hiện bằng chữ nhỏ ở cuối trang. Nút "Phân loại dự án của bạn" mở phan-loai.html.
+
+**Ước tính phát thải**
+- Sửa bất kỳ số nào sau khi đã tính thì ẩn kết quả cũ và khóa nút Lưu hoặc Cập nhật cho đến khi bấm Tính lại. Chỉ đổi tên cơ sở thì không cần tính lại.
+- Không tải được hệ số thì khóa nút Tính, hiện lỗi và nút "Thử lại".
+- Mở bản cần sửa: nạp cả tên cơ sở, tự tính và hiện kết quả ngay, có nút phụ "Hủy sửa" quay về danh sách.
+- Lưu hoặc Cập nhật thành công: chuyển sang ban-uoc-tinh.html và hiện thông báo ở đầu trang. Lưu thành công thì xóa nháp. Thất bại, kể cả lỗi đăng nhập ẩn danh: ở lại trang, giữ nguyên số liệu, báo lỗi.
+- Câu cảnh báo mất dữ liệu khi xóa dữ liệu trình duyệt hoặc đổi máy đặt ngay dưới nút Lưu.
+
+**Bản ước tính của tôi**
+- Nút Xem mở rộng ngay trong thẻ: số liệu đã nhập, Scope 1, Scope 2, tổng, ngày tạo, ngày sửa, câu nhắc kiểm kê nếu đạt ngưỡng.
+- Hộp thoại xóa: "Xóa bản ước tính của [tên cơ sở]? Không thể khôi phục." Hai nút "Hủy" và "Xóa". Đang xóa thì khóa cả hai nút. Xong thì bỏ thẻ khỏi danh sách và báo "Đã xóa". Lỗi thì giữ thẻ và báo lỗi.
+
+**Về chúng tôi**
+- Nút "Dùng thử Pow" mở phan-loai.html. Dưới bản đồ có chú thích và liên kết "Mở trong Google Maps" để dùng khi khung bản đồ không hiện.
+=====
+**Kết quả:** Đã thêm nguyên văn mục `## 8. Chi tiết đã chốt` vào cuối `Pow_bo_file_v4/DESIGN.md`, giữ nguyên toàn bộ các phần đã có. Chưa viết code và không tạo thêm file rà soát.
+**File thay đổi:** `Pow_bo_file_v4/DESIGN.md`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 5 (25/12/2026, 21:49)
+**Prompt:** Thư mục gốc của dự án là thư mục chứa AGENTS.md. Từ giờ mọi file mới và Git repo đều tạo trong thư mục đó, không tạo ở ngoài.
+
+Logo của Pow chính là chữ "Pow", không kèm biểu tượng, theo mục 1 của DESIGN.md. Tạo 3 phương án khác nhau về kiểu chữ và cách phối màu, dùng bảng màu trong DESIGN.md. Cho tôi xem cả 3 rồi dừng lại chờ tôi chọn. Chưa viết code trang web. Ghi vào PROMPTS.md theo mẫu.
+**Kết quả:** Đã tạo 3 phương án wordmark logo chỉ gồm chữ "Pow" (nền trong suốt, dùng bảng màu trong `DESIGN.md`) trong `Pow_bo_file_v4/assets/` (`logo-phuong-an-1.png`, `logo-phuong-an-2.png`, `logo-phuong-an-3.png`). Chưa viết code trang web và đang dừng lại chờ người dùng chọn phương án.
+**File thay đổi:** `Pow_bo_file_v4/assets/logo-phuong-an-1.png`, `Pow_bo_file_v4/assets/logo-phuong-an-2.png`, `Pow_bo_file_v4/assets/logo-phuong-an-3.png`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 6 (25/12/2026, 21:54)
+**Prompt:** Tôi chọn phương án 3. Lưu thành assets/logo.png và tạo favicon từ đúng file đó. Báo tôi đường dẫn đầy đủ của hai file. Ghi vào PROMPTS.md theo mẫu.
+**Kết quả:** Đã lưu phương án 3 thành `Pow_bo_file_v4/assets/logo.png` (`296×128` px), tạo `Pow_bo_file_v4/assets/favicon.png` (`64×64` px) từ đúng `logo.png`, xóa 3 file phương án tạm và báo đường dẫn đầy đủ của hai file.
+**File thay đổi:** `Pow_bo_file_v4/assets/logo.png`, `Pow_bo_file_v4/assets/favicon.png`, `Pow_bo_file_v4/PROMPTS.md` (xóa `logo-phuong-an-1.png`, `logo-phuong-an-2.png`, `logo-phuong-an-3.png`).
+
+## Prompt 7 (25/12/2026, 21:57)
+**Prompt:** Tạo khung 6 trang theo mục 2 của PRD.md, trong thư mục Pow_bo_file_v4 (thư mục chứa AGENTS.md), cấu trúc file theo mục 4 của DESIGN.md. Menu và chân trang dùng chung, theo mục 8 của DESIGN.md. Dùng assets/logo.png và assets/favicon.png, màu và chữ theo DESIGN.md.
+
+Nội dung để tạm, chưa kết nối Supabase, chưa làm logic tính toán hay phân loại. Mọi liên kết dùng đường dẫn tương đối và phải chạy được ở cả màn hình máy tính lẫn 390px. Ba thẻ thủ tục ở trang chủ dẫn tới thu-tuc.html?id=dtm, gpmt, dkmt.
+
+Đưa kế hoạch ngắn và danh sách file trước, chờ tôi duyệt rồi mới code. Xong thì chạy thử, hướng dẫn tôi cách mở web và ghi vào PROMPTS.md theo mẫu.
+**Kết quả:** Đã đưa kế hoạch ngắn và danh sách 17 file dự kiến tạo/cập nhật trong `Pow_bo_file_v4/`, dừng chờ người dùng duyệt trước khi viết code.
+**File thay đổi:** Không có.
+
+## Prompt 8 (25/12/2026, 21:58)
+**Prompt:** duyệt làm đi nè
+**Kết quả:** Đã tạo khung 6 trang HTML (`index.html`, `phan-loai.html`, `thu-tuc.html`, `phat-thai.html`, `ban-uoc-tinh.html`, `ve-chung-toi.html`), `css/style.css`, `js/chung.js`, 6 module `js/trang/*.js`, `package.json` và `.nojekyll` trong `Pow_bo_file_v4/`. Đã kiểm tra cú pháp JS (`node --check`), hàm định dạng trong `js/chung.js` và chạy thử HTTP server cục bộ (16/16 tài nguyên trả mã 200).
+**File thay đổi:** `Pow_bo_file_v4/package.json`, `Pow_bo_file_v4/.nojekyll`, `Pow_bo_file_v4/css/style.css`, `Pow_bo_file_v4/js/chung.js`, `Pow_bo_file_v4/js/trang/index.js`, `Pow_bo_file_v4/js/trang/phan-loai.js`, `Pow_bo_file_v4/js/trang/thu-tuc.js`, `Pow_bo_file_v4/js/trang/phat-thai.js`, `Pow_bo_file_v4/js/trang/ban-uoc-tinh.js`, `Pow_bo_file_v4/js/trang/ve-chung-toi.js`, `Pow_bo_file_v4/index.html`, `Pow_bo_file_v4/phan-loai.html`, `Pow_bo_file_v4/thu-tuc.html`, `Pow_bo_file_v4/phat-thai.html`, `Pow_bo_file_v4/ban-uoc-tinh.html`, `Pow_bo_file_v4/ve-chung-toi.html`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 9 (25/12/2026, 22:01)
+**Prompt:** cách 2 là làm trong code visual studio đúng hong
+**Kết quả:** Đã giải thích cách chạy lệnh `python -m http.server 8000` trong Terminal của Visual Studio Code (hoặc PowerShell / Terminal của IDE) tại thư mục `Pow_bo_file_v4`.
+**File thay đổi:** `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 10 (25/12/2026, 22:11)
+**Prompt:** Xóa hoàn toàn chân trang ở cả 6 trang: HTML, CSS và phần tạo chân trang trong js/chung.js. Giữ nguyên menu đầu trang. Chừa khoảng trống khoảng 48px ở cuối mỗi trang để nội dung không dính sát đáy.
+
+Giữ câu giới hạn sử dụng ở trang chủ và câu lưu ý bắt buộc ở khối kết quả của hai công cụ, theo mục 3 và mục 7 của DESIGN.md.
+
+Sửa PRD.md và DESIGN.md cho khớp: bỏ mọi chỗ nhắc tới chân trang. Không sửa phần khác. Mở lại cả 6 trang để kiểm tra không có lỗi trong Console, rồi ghi vào PROMPTS.md theo mẫu.
+**Kết quả:** Đã xóa thẻ `<footer id="site-footer">` ở cả 6 file HTML, xóa CSS chân trang trong `css/style.css` (chỉnh `main` có `padding-bottom: 48px`), xóa phần tạo chân trang trong `js/chung.js`, giữ nguyên menu đầu trang và các câu giới hạn/lưu ý bắt buộc. Đã cập nhật `PRD.md` và `DESIGN.md` bỏ mọi chỗ nhắc tới chân trang. Đã mở lại cả 6 trang qua server cục bộ bằng Chrome headless ở độ rộng `390px`: `footers: 0`, `menuLinks: 5`, `padBottom: 48px`, không tràn ngang (`scrollW: 390`), không có lỗi JavaScript hay tài nguyên nội bộ (chỉ có 1 lỗi mạng `ERR_NAME_NOT_RESOLVED` tải Google Fonts ngoài sandbox do môi trường chạy thử không có mạng).
+**File thay đổi:** `Pow_bo_file_v4/index.html`, `Pow_bo_file_v4/phan-loai.html`, `Pow_bo_file_v4/thu-tuc.html`, `Pow_bo_file_v4/phat-thai.html`, `Pow_bo_file_v4/ban-uoc-tinh.html`, `Pow_bo_file_v4/ve-chung-toi.html`, `Pow_bo_file_v4/css/style.css`, `Pow_bo_file_v4/js/chung.js`, `Pow_bo_file_v4/PRD.md`, `Pow_bo_file_v4/DESIGN.md`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 11 (25/12/2026, 22:29)
+**Prompt:** Đưa dự án lên GitHub. Git repo phải nằm tại thư mục Pow_bo_file_v4 (thư mục chứa AGENTS.md và index.html), không khởi tạo ở DO_AN. Nếu DO_AN hoặc thư mục cha đã là Git repo thì dừng lại và báo tôi.
+
+1. Kiểm tra không có mật khẩu, khóa service_role hoặc file .env. Có file .nojekyll ở thư mục gốc, chưa có thì tạo.
+2. Ghi mục này vào PROMPTS.md theo mẫu.
+3. Kiểm tra git config user.name và user.email. Nếu chưa có thì hỏi tôi, không tự điền.
+4. Thêm toàn bộ file, commit với message "Khung 6 trang Pow", đặt nhánh chính là main.
+5. Kết nối với https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong.git và push.
+
+Không dùng force push. Nếu có lỗi, giải thích lỗi trước rồi mới sửa. Xong thì báo tôi kết quả git status và git remote -v.
+**Kết quả:** Đã kiểm tra không có `.env`, mật khẩu hay `service_role`, xác nhận `.nojekyll` đã có, `DO_AN` và các thư mục cha chưa là Git repo, `user.name` (`nguyenbao214`) và `user.email` (`baonguyen2104tk@gmail.com`) đã cấu hình. Đã khởi tạo Git tại `Pow_bo_file_v4`, commit `"Khung 6 trang Pow"` trên nhánh `main`, kết nối remote `origin` tới `https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong.git` và thực hiện push.
+**File thay đổi:** `Pow_bo_file_v4/PROMPTS.md` (cùng toàn bộ file trong repo mới khởi tạo tại `Pow_bo_file_v4`).

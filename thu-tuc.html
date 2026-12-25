@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết thủ tục – Pow</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section id="thu-tuc-chon" class="section" hidden>
+      <div class="page-intro">
+        <h1 id="thu-tuc-chon-tieu-de">Chọn thủ tục</h1>
+        <p class="lead">Chọn một trong ba nhóm thủ tục dưới đây để xem thông tin chi tiết.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card procedure-card-link" href="thu-tuc.html?id=dtm">
+          <div>
+            <h3>Đánh giá tác động môi trường (ĐTM)</h3>
+            <p class="muted">Xem khung thông tin thủ tục ĐTM.</p>
+          </div>
+          <span class="card-action">Mở chi tiết →</span>
+        </a>
+
+        <a class="card procedure-card-link" href="thu-tuc.html?id=gpmt">
+          <div>
+            <h3>Giấy phép môi trường (GPMT)</h3>
+            <p class="muted">Xem khung thông tin thủ tục GPMT.</p>
+          </div>
+          <span class="card-action">Mở chi tiết →</span>
+        </a>
+
+        <a class="card procedure-card-link" href="thu-tuc.html?id=dkmt">
+          <div>
+            <h3>Đăng ký môi trường (ĐKMT)</h3>
+            <p class="muted">Xem khung thông tin thủ tục ĐKMT.</p>
+          </div>
+          <span class="card-action">Mở chi tiết →</span>
+        </a>
+      </div>
+    </section>
+
+    <article id="thu-tuc-chi-tiet" class="section" hidden>
+      <div class="page-intro">
+        <h1 id="thu-tuc-ten">Tên thủ tục (mẫu)</h1>
+        <p id="thu-tuc-tom-tat" class="lead">Tóm tắt thủ tục mẫu.</p>
+      </div>
+
+      <section class="card section">
+        <h2>Thẩm quyền giải quyết (mẫu)</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cơ quan</th>
+              <th>Trường hợp</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Cơ quan">Cơ quan có thẩm quyền (mẫu)</td>
+              <td data-label="Trường hợp">Nội dung bảng thẩm quyền thật sẽ đọc từ Supabase.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card section">
+        <h2>Hồ sơ cần chuẩn bị (mẫu)</h2>
+        <ul>
+          <li>Thành phần hồ sơ mẫu 1</li>
+          <li>Thành phần hồ sơ mẫu 2</li>
+        </ul>
+      </section>
+
+      <section class="card section">
+        <h2>Các bước thực hiện (mẫu)</h2>
+        <ol>
+          <li>Bước thực hiện mẫu 1</li>
+          <li>Bước thực hiện mẫu 2</li>
+        </ol>
+      </section>
+
+      <section class="card section">
+        <h2>Thời hạn, mẫu văn bản và căn cứ (mẫu)</h2>
+        <p><strong>Thời hạn giải quyết:</strong> Thời hạn mẫu (dữ liệu thật sẽ lấy từ bảng <code>procedures</code>).</p>
+        <p><strong>Mẫu văn bản:</strong> Mẫu văn bản theo quy định hiện hành.</p>
+        <p><strong>Căn cứ pháp lý:</strong> Văn bản quy phạm pháp luật liên quan.</p>
+      </section>
+
+      <div class="btn-row section">
+        <a class="btn btn-primary" href="phan-loai.html">Phân loại dự án của bạn</a>
+        <a class="btn btn-secondary" href="index.html">Về trang chủ</a>
+      </div>
+
+      <p id="thu-tuc-cap-nhat" class="muted small-text">Cập nhật lần cuối: 23/12/2026</p>
+    </article>
+  </main>
+
+  <script type="module" src="js/trang/thu-tuc.js"></script>
+</body>
+</html>

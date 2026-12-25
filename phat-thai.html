@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ước tính phát thải – Pow</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="page-intro">
+      <h1 id="phat-thai-tieu-de">Ước tính phát thải khí nhà kính</h1>
+      <p class="lead">
+        Khung biểu mẫu Scope 1 và Scope 2. Hệ số phát thải từ Supabase và công thức tính sẽ được nối ở bước sau.
+      </p>
+    </section>
+
+    <form id="form-phat-thai" class="form-stack" onsubmit="return false;">
+      <section class="card">
+        <h2>Thông tin cơ sở</h2>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="nam-uoc-tinh">Năm ước tính</label>
+            <select id="nam-uoc-tinh" class="form-select">
+              <option value="2026" selected>2026</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ten-co-so">Tên cơ sở (1–100 ký tự)</label>
+            <input id="ten-co-so" class="form-input" type="text" maxlength="100" placeholder="Ví dụ: Cơ sở sản xuất mẫu">
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-procedure">
+        <h2>Scope 1: Phát thải trực tiếp từ đốt nhiên liệu (mẫu)</h2>
+        <div class="form-stack">
+          <div class="form-group">
+            <label class="form-label" for="dau-do">Dầu DO (mẫu)</label>
+            <div class="input-with-unit">
+              <input id="dau-do" class="form-input" type="number" min="0" step="any" placeholder="0">
+              <span class="input-unit">lít</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="xang">Xăng (mẫu)</label>
+            <div class="input-with-unit">
+              <input id="xang" class="form-input" type="number" min="0" step="any" placeholder="0">
+              <span class="input-unit">lít</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-emission">
+        <h2>Scope 2: Phát thải gián tiếp từ điện mua ngoài (mẫu)</h2>
+        <div class="form-group">
+          <label class="form-label" for="dien-luoi">Điện lưới tiêu thụ (mẫu)</label>
+          <div class="input-with-unit">
+            <input id="dien-luoi" class="form-input" type="number" min="0" step="any" placeholder="0">
+            <span class="input-unit">kWh</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="btn-row">
+          <button id="btn-tinh" class="btn btn-primary" type="button">Tính</button>
+          <button id="btn-luu" class="btn btn-secondary" type="button" disabled>Lưu</button>
+          <a id="btn-huy-sua" class="btn btn-ghost" href="ban-uoc-tinh.html" hidden>Hủy sửa</a>
+          <button id="btn-reset-phat-thai" class="btn btn-ghost" type="button">Nhập lại từ đầu</button>
+        </div>
+        <p class="field-hint" style="margin-top: 0.75rem; margin-bottom: 0;">
+          Lưu ý: Xóa dữ liệu trình duyệt hoặc đổi máy sẽ không mở lại được bản đã lưu.
+        </p>
+        <p id="save-status" class="notice-warning" style="margin-top: 0.75rem; margin-bottom: 0;" hidden></p>
+      </section>
+    </form>
+
+    <section id="phat-thai-ket-qua" class="card section result-block-emission" style="margin-top: 1.5rem;" hidden>
+      <h2>Kết quả ước tính (khung mẫu)</h2>
+      <div class="metric-grid">
+        <div class="metric-box">
+          <div class="metric-label">Tổng phát thải</div>
+          <div class="metric-value">0,00 tCO₂e</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Scope 1</div>
+          <div class="metric-value">0,00 tCO₂e</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Scope 2</div>
+          <div class="metric-value">0,00 tCO₂e</div>
+        </div>
+      </div>
+
+      <p><strong>Hệ số đã dùng:</strong> Sẽ hiển thị hệ số kèm năm và nguồn từ bảng <code>emission_factors</code>.</p>
+      <p><strong>Các nguồn chưa tính:</strong> Các nguồn phát thải ngoài phạm vi tính toán của khung mẫu.</p>
+      <p><strong>Nhắc kiểm kê khí nhà kính:</strong> Hiện khi tổng phát thải đạt ngưỡng theo quy định.</p>
+
+      <div class="notice-warning">
+        Kết quả là ước tính học tập, không thay báo cáo kiểm kê khí nhà kính.
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/trang/phat-thai.js"></script>
+</body>
+</html>
