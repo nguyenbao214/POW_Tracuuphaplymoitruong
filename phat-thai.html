@@ -17,97 +17,181 @@
     <section class="page-intro">
       <h1 id="phat-thai-tieu-de">Ước tính phát thải khí nhà kính</h1>
       <p class="lead">
-        Khung biểu mẫu Scope 1 và Scope 2. Hệ số phát thải từ Supabase và công thức tính sẽ được nối ở bước sau.
+        Nhập số liệu nhiên liệu và điện tiêu thụ để ước tính sơ bộ phát thải Scope 1 và Scope 2.
       </p>
     </section>
 
-    <form id="form-phat-thai" class="form-stack" onsubmit="return false;">
+    <section id="he-so-trang-thai" class="section" aria-live="polite"></section>
+
+    <form id="form-phat-thai" class="form-stack" novalidate>
       <section class="card">
         <h2>Thông tin cơ sở</h2>
         <div class="form-stack">
           <div class="form-group">
             <label class="form-label" for="nam-uoc-tinh">Năm ước tính</label>
-            <select id="nam-uoc-tinh" class="form-select">
-              <option value="2026" selected>2026</option>
+            <select id="nam-uoc-tinh" name="nam" class="form-select">
+              <option value="2026">2026</option>
               <option value="2025">2025</option>
-              <option value="2024">2024</option>
+              <option value="2024" selected>2024</option>
               <option value="2023">2023</option>
             </select>
+            <p id="ghi-chu-nam-nhap" class="field-hint" hidden>
+              Chưa tìm thấy hệ số chính thức cho năm này; dùng tạm hệ số lưới điện năm 2024.
+            </p>
+            <p id="loi-nam" class="field-error" hidden></p>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="ten-co-so">Tên cơ sở (1–100 ký tự)</label>
-            <input id="ten-co-so" class="form-input" type="text" maxlength="100" placeholder="Ví dụ: Cơ sở sản xuất mẫu">
+            <label class="form-label" for="ten-co-so">Tên cơ sở (1–100 ký tự, dùng khi lưu)</label>
+            <input id="ten-co-so" name="ten_co_so" class="form-input" type="text" maxlength="100" placeholder="Ví dụ: Nhà máy chế biến A">
           </div>
         </div>
       </section>
 
       <section class="card card-procedure">
-        <h2>Scope 1: Phát thải trực tiếp từ đốt nhiên liệu (mẫu)</h2>
+        <h2>Scope 1: Phát thải trực tiếp từ đốt nhiên liệu</h2>
         <div class="form-stack">
           <div class="form-group">
-            <label class="form-label" for="dau-do">Dầu DO (mẫu)</label>
+            <label class="form-label" for="do-co-dinh-lit">Dầu diesel cho lò hơi, máy phát</label>
             <div class="input-with-unit">
-              <input id="dau-do" class="form-input" type="number" min="0" step="any" placeholder="0">
+              <input id="do-co-dinh-lit" name="do_co_dinh_lit" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-do-co-dinh-lit">
               <span class="input-unit">lít</span>
             </div>
+            <p id="loi-do-co-dinh-lit" class="field-error" hidden></p>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="xang">Xăng (mẫu)</label>
+            <label class="form-label" for="do-xe-lit">Dầu diesel cho xe đường bộ</label>
             <div class="input-with-unit">
-              <input id="xang" class="form-input" type="number" min="0" step="any" placeholder="0">
+              <input id="do-xe-lit" name="do_xe_lit" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-do-xe-lit">
               <span class="input-unit">lít</span>
             </div>
+            <p id="loi-do-xe-lit" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="xang-lit">Xăng cho xe đường bộ</label>
+            <div class="input-with-unit">
+              <input id="xang-lit" name="xang_lit" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-xang-lit">
+              <span class="input-unit">lít</span>
+            </div>
+            <p id="loi-xang-lit" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loai-xang">Loại xăng</label>
+            <select id="loai-xang" name="loai_xang" class="form-select">
+              <option value="khoang" selected>Xăng khoáng (tỉ lệ khoáng 100%)</option>
+              <option value="e5">Xăng E5 (tỉ lệ khoáng 95%)</option>
+              <option value="e10">Xăng E10 (tỉ lệ khoáng 90%)</option>
+            </select>
+            <p id="loi-loai-xang" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="lpg-cn-kg">LPG công nghiệp</label>
+            <div class="input-with-unit">
+              <input id="lpg-cn-kg" name="lpg_cn_kg" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-lpg-cn-kg">
+              <span class="input-unit">kg</span>
+            </div>
+            <p id="loi-lpg-cn-kg" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="lpg-tm-kg">LPG thương mại, dịch vụ</label>
+            <div class="input-with-unit">
+              <input id="lpg-tm-kg" name="lpg_tm_kg" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-lpg-tm-kg">
+              <span class="input-unit">kg</span>
+            </div>
+            <p id="loi-lpg-tm-kg" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="khoi-luong-rieng-do">Khối lượng riêng dầu diesel</label>
+            <div class="input-with-unit">
+              <input id="khoi-luong-rieng-do" name="khoi_luong_rieng_do" class="form-input" type="number" min="0.0001" step="any" value="0.84" aria-describedby="goi-y-klr-do loi-khoi-luong-rieng-do">
+              <span class="input-unit">kg/lít</span>
+            </div>
+            <p id="goi-y-klr-do" class="field-hint">Giá trị 0,84 là giả định, chưa có nguồn; sửa theo phiếu chất lượng nhiên liệu nếu có.</p>
+            <p id="loi-khoi-luong-rieng-do" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="khoi-luong-rieng-xang">Khối lượng riêng xăng</label>
+            <div class="input-with-unit">
+              <input id="khoi-luong-rieng-xang" name="khoi_luong_rieng_xang" class="form-input" type="number" min="0.0001" step="any" value="0.74" aria-describedby="goi-y-klr-xang loi-khoi-luong-rieng-xang">
+              <span class="input-unit">kg/lít</span>
+            </div>
+            <p id="goi-y-klr-xang" class="field-hint">Giá trị 0,74 là giả định, chưa có nguồn; sửa theo phiếu chất lượng nhiên liệu nếu có.</p>
+            <p id="loi-khoi-luong-rieng-xang" class="field-error" hidden></p>
           </div>
         </div>
       </section>
 
       <section class="card card-emission">
-        <h2>Scope 2: Phát thải gián tiếp từ điện mua ngoài (mẫu)</h2>
+        <h2>Scope 2: Phát thải gián tiếp từ điện mua ngoài</h2>
         <div class="form-group">
-          <label class="form-label" for="dien-luoi">Điện lưới tiêu thụ (mẫu)</label>
+          <label class="form-label" for="dien-kwh">Điện lưới quốc gia tiêu thụ</label>
           <div class="input-with-unit">
-            <input id="dien-luoi" class="form-input" type="number" min="0" step="any" placeholder="0">
+            <input id="dien-kwh" name="dien_kwh" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-dien-kwh">
             <span class="input-unit">kWh</span>
           </div>
+          <p id="loi-dien-kwh" class="field-error" hidden></p>
         </div>
       </section>
 
       <section class="card">
+        <p id="loi-bieu-mau" class="notice-error" style="margin-bottom: 1rem;" hidden></p>
         <div class="btn-row">
-          <button id="btn-tinh" class="btn btn-primary" type="button">Tính</button>
-          <button id="btn-luu" class="btn btn-secondary" type="button" disabled>Lưu</button>
+          <button id="btn-tinh" class="btn btn-primary" type="submit" disabled>Tính</button>
+          <button id="btn-luu" class="btn btn-secondary" type="button" disabled aria-disabled="true">Lưu</button>
           <a id="btn-huy-sua" class="btn btn-ghost" href="ban-uoc-tinh.html" hidden>Hủy sửa</a>
           <button id="btn-reset-phat-thai" class="btn btn-ghost" type="button">Nhập lại từ đầu</button>
         </div>
-        <p class="field-hint" style="margin-top: 0.75rem; margin-bottom: 0;">
-          Lưu ý: Xóa dữ liệu trình duyệt hoặc đổi máy sẽ không mở lại được bản đã lưu.
+        <p id="save-hint" class="field-hint" style="margin-top: 0.75rem; margin-bottom: 0;">
+          Chức năng lưu sẽ có ở bước sau. Xóa dữ liệu trình duyệt hoặc đổi máy sẽ không mở lại được bản đã lưu.
         </p>
-        <p id="save-status" class="notice-warning" style="margin-top: 0.75rem; margin-bottom: 0;" hidden></p>
       </section>
     </form>
 
-    <section id="phat-thai-ket-qua" class="card section result-block-emission" style="margin-top: 1.5rem;" hidden>
-      <h2>Kết quả ước tính (khung mẫu)</h2>
+    <section id="phat-thai-ket-qua" class="card section result-block-emission" style="margin-top: 1.5rem;" aria-live="polite" hidden>
+      <h2>Kết quả ước tính phát thải</h2>
       <div class="metric-grid">
         <div class="metric-box">
           <div class="metric-label">Tổng phát thải</div>
-          <div class="metric-value">0,00 tCO₂e</div>
+          <div id="ket-qua-tong" class="metric-value">0,00 tCO₂e</div>
         </div>
         <div class="metric-box">
           <div class="metric-label">Scope 1</div>
-          <div class="metric-value">0,00 tCO₂e</div>
+          <div id="ket-qua-scope1" class="metric-value">0,00 tCO₂e</div>
         </div>
         <div class="metric-box">
           <div class="metric-label">Scope 2</div>
-          <div class="metric-value">0,00 tCO₂e</div>
+          <div id="ket-qua-scope2" class="metric-value">0,00 tCO₂</div>
         </div>
       </div>
 
-      <p><strong>Hệ số đã dùng:</strong> Sẽ hiển thị hệ số kèm năm và nguồn từ bảng <code>emission_factors</code>.</p>
-      <p><strong>Các nguồn chưa tính:</strong> Các nguồn phát thải ngoài phạm vi tính toán của khung mẫu.</p>
-      <p><strong>Nhắc kiểm kê khí nhà kính:</strong> Hiện khi tổng phát thải đạt ngưỡng theo quy định.</p>
+      <p id="ket-qua-ghi-chu-nam" class="notice-warning" hidden>
+        Chưa tìm thấy hệ số chính thức cho năm này; đang dùng tạm hệ số lưới điện năm 2024.
+      </p>
+
+      <p id="ket-qua-luu-y-scope2" class="muted">
+        Scope 2 tính theo đơn vị công bố là tCO₂, chưa gồm CH₄ và N₂O. GWP 100 năm dùng cho Scope 1 theo IPCC AR5: CH₄ = 28, N₂O = 265.
+      </p>
+
+      <div class="section" style="margin-bottom: 1.25rem;">
+        <h3>Hệ số đã dùng</h3>
+        <ul id="ket-qua-he-so"></ul>
+      </div>
+
+      <div class="section" style="margin-bottom: 1.25rem;">
+        <h3>Các nguồn chưa tính</h3>
+        <ul id="ket-qua-chua-tinh"></ul>
+      </div>
+
+      <div id="ket-qua-nhac-kiem-ke" class="notice-warning" style="margin-bottom: 1rem;" hidden>
+        Nên kiểm tra nghĩa vụ kiểm kê khí nhà kính và danh mục tại Quyết định 42/2026/QĐ-TTg.
+      </div>
 
       <div class="notice-warning">
         Kết quả là ước tính học tập, không thay báo cáo kiểm kê khí nhà kính.
