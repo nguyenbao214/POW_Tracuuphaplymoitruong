@@ -81,10 +81,59 @@ export function dinhDangPhatThai(giaTri) {
 }
 
 export function dinhDangNgay(giaTri) {
+  if (typeof giaTri === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(giaTri.trim())) {
+    const [yyyy, mm, dd] = giaTri.trim().split('-');
+    return `${dd}/${mm}/${yyyy}`;
+  }
   const d = giaTri instanceof Date ? giaTri : new Date(giaTri);
   if (Number.isNaN(d.getTime())) return '';
   const dd = String(d.getDate()).padStart(2, '0');
   const mm = String(d.getMonth() + 1).padStart(2, '0');
   const yyyy = d.getFullYear();
   return `${dd}/${mm}/${yyyy}`;
+}
+
+export const THU_TU_THU_TUC = ['dtm', 'gpmt', 'dkmt'];
+
+export function sapXepThuTuc(danhSach = []) {
+  return [...danhSach].sort((a, b) => {
+    const viTriA = THU_TU_THU_TUC.indexOf(a.id);
+    const viTriB = THU_TU_THU_TUC.indexOf(b.id);
+    const thuTuA = viTriA === -1 ? Number.MAX_SAFE_INTEGER : viTriA;
+    const thuTuB = viTriB === -1 ? Number.MAX_SAFE_INTEGER : viTriB;
+    return thuTuA - thuTuB;
+  });
+}
+
+export function taoTrangThaiDangTai(noiDung = 'Đang tải...') {
+  const box = taoEl('div', 'state-box', noiDung);
+  return box;
+}
+
+export function taoThongBaoLoi(onThuLai, noiDung = 'Không tải được dữ liệu') {
+  const box = taoEl('div', 'notice-error');
+  const p = taoEl('p', '', noiDung);
+  const btn = taoEl('button', 'btn btn-secondary', 'Thử lại');
+  btn.type = 'button';
+  btn.addEventListener('click', onThuLai);
+  box.append(p, btn);
+  return box;
+}
+
+export function taoLuoiTheThuTuc(danhSach, nhanHanhDong = 'Xem chi tiết →') {
+  const grid = taoEl('div', 'grid-3');
+  for (const item of sapXepThuTuc(danhSach)) {
+    const link = taoEl('a', 'card procedure-card-link');
+    link.href = `thu-tuc.html?id=${encodeURIComponent(item.id)}`;
+
+    const body = taoEl('div');
+    const title = taoEl('h3', '', item.ten || '');
+    const summary = taoEl('p', 'muted', item.tom_tat || '');
+    body.append(title, summary);
+
+    const action = taoEl('span', 'card-action', nhanHanhDong);
+    link.append(body, action);
+    grid.append(link);
+  }
+  return grid;
 }

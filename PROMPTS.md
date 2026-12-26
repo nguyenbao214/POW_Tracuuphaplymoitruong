@@ -138,3 +138,14 @@ seed.sql phải chạy lại nhiều lần được mà không lỗi và không 
 Chưa kết nối web, không tự chạy SQL trên Supabase. Giải thích từng chính sách RLS bằng một câu. Ghi vào PROMPTS.md theo mẫu, commit "Thêm schema và seed Supabase" và push.
 **Kết quả:** Đã tạo `Pow_bo_file_v4/supabase/schema.sql` (đủ 3 bảng `procedures`, `emission_factors`, `estimates`, các ràng buộc `check`/`not null`/`references`, trigger `trg_estimates_updated_at`, bật RLS cho cả 3 bảng, 6 chính sách RLS và các lệnh `revoke`/`grant` đúng quyền) và `Pow_bo_file_v4/supabase/seed.sql` (dùng `on conflict (id) do update` để chạy lại nhiều lần không lỗi và không trùng). Đã đối chiếu bằng script Node: `procedures` có 3 dòng khớp nguyên văn `du-lieu-thu-tuc.json`, `emission_factors` có 7 dòng (5 `nhien_lieu`, 2 `luoi_dien`) khớp đúng từng hệ số trong `HE_SO_PHAT_THAI.md`. Chưa kết nối web và không chạy SQL lên Supabase. Đã giải thích từng chính sách RLS, commit `"Thêm schema và seed Supabase"` và push lên `origin/main`.
 **File thay đổi:** `Pow_bo_file_v4/supabase/schema.sql`, `Pow_bo_file_v4/supabase/seed.sql`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 14 (26/12/2026, 10:58)
+**Prompt:** Tạo js/supabase.js với:
+- URL: https://ehakojtrxmhmbozcusup.supabase.co
+- Khóa publishable: sb_publishable_0QdldWzaeeCOYMaYovVy7g_L_SQ_g-K
+
+Trang chủ lấy ba thẻ thủ tục từ bảng procedures. Trang thu-tuc.html đọc id trên URL và hiện đầy đủ nội dung, có trạng thái đang tải, lỗi mạng, id không tồn tại. Xóa nội dung tạm ở hai trang này. Chưa thêm đăng nhập ẩn danh, chưa làm trang khác.
+
+Chạy thử với cả ba id dtm, gpmt, dkmt và một id sai, kiểm tra Console không có lỗi. Ghi vào PROMPTS.md theo mẫu, commit "Kết nối Supabase cho trang chủ và chi tiết" và push.
+**Kết quả:** Đã tạo `js/supabase.js` dùng `@supabase/supabase-js@2.49.8` từ CDN với URL và khóa publishable được cung cấp (chưa thêm đăng nhập ẩn danh). Đã bổ sung các hàm dùng chung trong `js/chung.js` và cập nhật `index.html`, `js/trang/index.js`, `thu-tuc.html`, `js/trang/thu-tuc.js` để đọc dữ liệu thật từ bảng `procedures`, xóa toàn bộ nội dung tạm, hiển thị dữ liệu bằng `textContent`, và xử lý đủ trạng thái đang tải, trống, lỗi mạng kèm nút "Thử lại", cũng như trường hợp không có `id` hoặc `id` không tồn tại. Kiểm tra bằng Chrome headless qua HTTP server cục bộ trên `index.html`, `thu-tuc.html`, `thu-tuc.html?id=dtm`, `gpmt`, `dkmt`, `khong-ton-tai` và mô phỏng chặn mạng: tất cả tải đúng dữ liệu/trạng thái mong muốn và Console/Network không có lỗi. Đã commit `"Kết nối Supabase cho trang chủ và chi tiết"` và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/js/supabase.js`, `Pow_bo_file_v4/js/chung.js`, `Pow_bo_file_v4/index.html`, `Pow_bo_file_v4/js/trang/index.js`, `Pow_bo_file_v4/thu-tuc.html`, `Pow_bo_file_v4/js/trang/thu-tuc.js`, `Pow_bo_file_v4/PROMPTS.md`.
