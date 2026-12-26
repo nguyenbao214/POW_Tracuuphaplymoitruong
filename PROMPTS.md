@@ -129,3 +129,12 @@ Thêm quy tắc [hidden] { display: none !important; } vào phần đầu css/st
 Ghi vào PROMPTS.md theo mẫu, commit "Sửa lỗi phần tử ẩn vẫn hiện" và push.
 **Kết quả:** Đã thêm `[hidden] { display: none !important; }` vào phần đầu `css/style.css`. Kiểm tra qua Chrome headless: `phan-loai.html` chỉ hiện đúng 1 bước mỗi lần và chuyển đủ 6 bước khi bấm Tiếp tục/Quay lại; `phat-thai.html` ẩn nút "Hủy sửa" khi không có `?sua=` (`display: none`) và hiện khi có `?sua=mau-1` (`display: flex`); hộp thoại xóa ở `ban-uoc-tinh.html` mở (`flex`) và đóng (`none`) bình thường. Đã commit `"Sửa lỗi phần tử ẩn vẫn hiện"` và push lên `origin/main`.
 **File thay đổi:** `Pow_bo_file_v4/css/style.css`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 13 (26/12/2026, 09:00)
+**Prompt:** Viết supabase/schema.sql và supabase/seed.sql theo mục 5 của DESIGN.md, bật RLS đúng như mô tả. Hệ số lấy từ HE_SO_PHAT_THAI.md, thủ tục lấy từ du-lieu-thu-tuc.json, giữ nguyên câu chữ và con số, không tự thêm hay làm tròn. Có đủ ràng buộc, trigger updated_at và lệnh grant như mô tả.
+
+seed.sql phải chạy lại nhiều lần được mà không lỗi và không tạo dòng trùng. Sau khi viết, tự đối chiếu: procedures có 3 dòng, emission_factors có 7 dòng (5 nhiên liệu, 2 lưới điện), từng hệ số khớp HE_SO_PHAT_THAI.md.
+
+Chưa kết nối web, không tự chạy SQL trên Supabase. Giải thích từng chính sách RLS bằng một câu. Ghi vào PROMPTS.md theo mẫu, commit "Thêm schema và seed Supabase" và push.
+**Kết quả:** Đã tạo `Pow_bo_file_v4/supabase/schema.sql` (đủ 3 bảng `procedures`, `emission_factors`, `estimates`, các ràng buộc `check`/`not null`/`references`, trigger `trg_estimates_updated_at`, bật RLS cho cả 3 bảng, 6 chính sách RLS và các lệnh `revoke`/`grant` đúng quyền) và `Pow_bo_file_v4/supabase/seed.sql` (dùng `on conflict (id) do update` để chạy lại nhiều lần không lỗi và không trùng). Đã đối chiếu bằng script Node: `procedures` có 3 dòng khớp nguyên văn `du-lieu-thu-tuc.json`, `emission_factors` có 7 dòng (5 `nhien_lieu`, 2 `luoi_dien`) khớp đúng từng hệ số trong `HE_SO_PHAT_THAI.md`. Chưa kết nối web và không chạy SQL lên Supabase. Đã giải thích từng chính sách RLS, commit `"Thêm schema và seed Supabase"` và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/supabase/schema.sql`, `Pow_bo_file_v4/supabase/seed.sql`, `Pow_bo_file_v4/PROMPTS.md`.
