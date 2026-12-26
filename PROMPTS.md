@@ -118,7 +118,7 @@ Sửa PRD.md và DESIGN.md cho khớp: bỏ mọi chỗ nhắc tới chân trang
 5. Kết nối với https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong.git và push.
 
 Không dùng force push. Nếu có lỗi, giải thích lỗi trước rồi mới sửa. Xong thì báo tôi kết quả git status và git remote -v.
-**Kết quả:** Đã kiểm tra không có `.env`, mật khẩu hay `service_role`, xác nhận `.nojekyll` đã có, `DO_AN` và các thư mục cha chưa là Git repo, `user.name` (`nguyenbao214`) và `user.email` (`baonguyen2104tk@gmail.com`) đã cấu hình. Đã khởi tạo Git tại `Pow_bo_file_v4`, commit `"Khung 6 trang Pow"` trên nhánh `main`, kết nối remote `origin` tới `https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong.git` và thực hiện push.
+**Kết quả:** Đã kiểm tra không có `.env`, mật khẩu hay `service_role`, xác nhận `.nojekyll` đã có, `DO_AN` và các thư mục cha chưa là Git repo, `user.name` (`nguyenbao214`) và `user.email` (`user.email` là `[email]`) đã cấu hình. Đã khởi tạo Git tại `Pow_bo_file_v4`, commit `"Khung 6 trang Pow"` trên nhánh `main`, kết nối remote `origin` tới `https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong.git` và thực hiện push.
 **File thay đổi:** `Pow_bo_file_v4/PROMPTS.md` (cùng toàn bộ file trong repo mới khởi tạo tại `Pow_bo_file_v4`).
 
 ## Prompt 12 (25/12/2026, 22:39)
@@ -230,3 +230,25 @@ Ghi vào PROMPTS.md theo mẫu, commit "Sửa câu chữ trang chủ và Về ch
 Xếp lỗi thành 3 nhóm: phải sửa trước khi nộp, nên sửa, có thể bỏ qua. Mỗi lỗi ghi trang, cách tái hiện, cách sửa đề xuất. Không có lỗi thì nói rõ, không cố tìm cho đủ. Ghi vào PROMPTS.md theo mẫu, commit "Rà soát trước khi nộp" và push.
 **Kết quả:** Đã kiểm tra toàn bộ repo và mở trực tiếp cả 6 trang trên `https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/` ở `1280×800` và `390×844` (kèm thử `thu-tuc.html?id=khong-ton-tai`, `phat-thai.html?sua=khong-ton-tai`, luồng phân loại, luồng lưu/xem/sửa/xóa trên `estimates` và xóa sạch bản ghi thử). Kết quả `node --test` đạt 59/59 ca; không còn chữ `"tạm"`/`"mẫu"` từ khung cũ, không có khóa bí mật, không có `innerHTML`, không có file thừa. Chưa sửa code; đã báo cáo 0 lỗi nhóm phải sửa trước khi nộp, 1 lỗi nhóm nên sửa (HTTP 400 trong Console khi `?sua=` là chuỗi không phải UUID và trình duyệt đã có phiên ẩn danh), và 1 điểm nhỏ có thể bỏ qua (2 thẻ `<h1>` trong DOM ở `thu-tuc.html`). Đã commit `"Rà soát trước khi nộp"` và push lên `origin/main`.
 **File thay đổi:** `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 21 (26/12/2026, 22:11)
+**Prompt:** Viết README.md ở thư mục gốc làm báo cáo đồ án, tiếng Việt có dấu, câu ngắn, dễ đọc. Chỉ ghi những gì có thật trong repo và PROMPTS.md, không bịa số liệu, không quảng cáo.
+
+Đầu trang: tên đồ án, sinh viên Nguyễn Hoàng Bảo, link website https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/ và link GitHub https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong
+
+Các mục:
+1. Mô tả dự án: lĩnh vực, vấn đề cần giải quyết, thương hiệu Pow do tôi tự xây dựng, logo (chèn assets/logo.png, nêu rõ logo được tạo trước khi làm giao diện). Ghi rõ phần có trước đồ án theo đoạn đầu PROMPTS.md.
+2. Các trang: bảng 6 trang, mỗi trang một link và chức năng. Nêu trang nào là Trang chủ, Về chúng tôi, Chi tiết. Nói các trang liên kết với nhau thế nào.
+3. Chức năng và database: vì sao dùng Supabase; ba bảng và vai trò; insert, update, delete nằm ở trang nào, thử ra sao; đăng nhập ẩn danh và RLS giải thích dễ hiểu; phân loại thủ tục; tính phát thải; Google Map; kiểm thử 59 ca.
+4. Các file .md: bảng tên file, tác dụng. Giải thích kỹ PRD.md và DESIGN.md dùng để làm gì, khác nhau thế nào.
+5. Các prompt: bảng theo đúng thứ tự trong PROMPTS.md, gồm số, thời gian, tóm tắt prompt, kết quả. Không bỏ prompt nào, ghi cả lần bị chặn hoặc lỗi. Dẫn link sang PROMPTS.md để xem nguyên văn.
+6. Đối chiếu yêu cầu đề bài: bảng 7 tiêu chí và bằng chứng. Không tự chấm điểm.
+7. Giới hạn và cách chạy trên máy.
+
+Chụp 4 ảnh từ web thật: trang chủ, kết quả phân loại, kết quả phát thải, danh sách bản ước tính. Lưu vào assets/bao-cao/ và chèn vào mục phù hợp. Dùng tên cơ sở giả, chụp xong thì xóa bản thử.
+
+Trong PROMPTS.md, thay địa chỉ email của tôi bằng [email]. Không sửa phần khác của nhật ký, không sửa lịch sử Git.
+
+Kiểm tra mọi link và ảnh trong README.md. Ghi prompt này vào PROMPTS.md, cập nhật bảng ở mục 5 cho khớp, commit "Thêm báo cáo đồ án" và push.
+**Kết quả:** Đã chụp 4 ảnh minh họa từ trang web thật trên GitHub Pages vào `assets/bao-cao/` (`trang-chu.png`, `ket-qua-phan-loai.png`, `ket-qua-phat-thai.png`, `ban-uoc-tinh.png`) với tên cơ sở giả (`Xưởng minh họa A`) và xóa sạch bản ghi thử khỏi `estimates`. Đã thay địa chỉ email trong Prompt 11 của `PROMPTS.md` bằng `[email]` (không sửa phần nhật ký khác hay lịch sử Git). Đã viết `README.md` đủ 7 mục theo đúng dữ liệu thật trong repo và `PROMPTS.md`, cập nhật bảng mục 5 đủ Prompt 1–21, kiểm tra mọi liên kết nội bộ và đường dẫn ảnh đều tồn tại hợp lệ. Đã commit `"Thêm báo cáo đồ án"` và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/README.md`, `Pow_bo_file_v4/PROMPTS.md`, `Pow_bo_file_v4/assets/bao-cao/trang-chu.png`, `Pow_bo_file_v4/assets/bao-cao/ket-qua-phan-loai.png`, `Pow_bo_file_v4/assets/bao-cao/ket-qua-phat-thai.png`, `Pow_bo_file_v4/assets/bao-cao/ban-uoc-tinh.png`.
