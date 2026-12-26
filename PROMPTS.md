@@ -218,3 +218,15 @@ Kiểm tra ở máy tính và 390px: bản đồ hiện, không tràn ngang, Con
 Ghi vào PROMPTS.md theo mẫu, commit "Sửa câu chữ trang chủ và Về chúng tôi" và push.
 **Kết quả:** Đã cập nhật đúng câu chữ yêu cầu ở `index.html`, `ve-chung-toi.html` và `NOI_DUNG_VE_CHUNG_TOI.md` mà không thay đổi giao diện hay logic. Đã kiểm tra `git diff`, ghi vào `PROMPTS.md`, commit `"Sửa câu chữ trang chủ và Về chúng tôi"` và push lên `origin/main`.
 **File thay đổi:** `Pow_bo_file_v4/index.html`, `Pow_bo_file_v4/ve-chung-toi.html`, `Pow_bo_file_v4/NOI_DUNG_VE_CHUNG_TOI.md`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 20 (26/12/2026, 21:59)
+**Prompt:** Kiểm tra toàn bộ web theo bảng nghiệm thu ở mục 6 của PRD.md và quy tắc trong AGENTS.md. Chỉ kiểm tra và báo cáo, CHƯA sửa code.
+
+- Mở cả 6 trang trên link GitHub Pages thật, ở máy tính và 390px. Bấm hết menu, thẻ, nút, liên kết.
+- Thử id sai ở thu-tuc.html và ở phat-thai.html?sua=. Thử lưu, sửa, xóa một bản ước tính, rồi xóa bản thử.
+- Tìm chữ "tạm", "mẫu" còn sót từ khung cũ, khóa bí mật, lỗi Console, file không còn dùng.
+- Chạy node --test.
+
+Xếp lỗi thành 3 nhóm: phải sửa trước khi nộp, nên sửa, có thể bỏ qua. Mỗi lỗi ghi trang, cách tái hiện, cách sửa đề xuất. Không có lỗi thì nói rõ, không cố tìm cho đủ. Ghi vào PROMPTS.md theo mẫu, commit "Rà soát trước khi nộp" và push.
+**Kết quả:** Đã kiểm tra toàn bộ repo và mở trực tiếp cả 6 trang trên `https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/` ở `1280×800` và `390×844` (kèm thử `thu-tuc.html?id=khong-ton-tai`, `phat-thai.html?sua=khong-ton-tai`, luồng phân loại, luồng lưu/xem/sửa/xóa trên `estimates` và xóa sạch bản ghi thử). Kết quả `node --test` đạt 59/59 ca; không còn chữ `"tạm"`/`"mẫu"` từ khung cũ, không có khóa bí mật, không có `innerHTML`, không có file thừa. Chưa sửa code; đã báo cáo 0 lỗi nhóm phải sửa trước khi nộp, 1 lỗi nhóm nên sửa (HTTP 400 trong Console khi `?sua=` là chuỗi không phải UUID và trình duyệt đã có phiên ẩn danh), và 1 điểm nhỏ có thể bỏ qua (2 thẻ `<h1>` trong DOM ở `thu-tuc.html`). Đã commit `"Rà soát trước khi nộp"` và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/PROMPTS.md`.
