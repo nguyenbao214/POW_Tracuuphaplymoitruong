@@ -207,3 +207,14 @@ Bước 2. Hoàn thiện ve-chung-toi.html đúng theo file đó:
 Kiểm tra ở máy tính và 390px: bản đồ hiện, không tràn ngang, Console không có lỗi do code của trang. Chạy lại test, phải đạt 59/59. Ghi vào PROMPTS.md theo mẫu, commit "Hoàn thiện trang Về chúng tôi" và push cả NOI_DUNG_VE_CHUNG_TOI.md.
 **Kết quả:** Đã kiểm tra `git diff NOI_DUNG_VE_CHUNG_TOI.md` xác nhận có thay đổi từ Bảo (thêm ngành/trường, bỏ câu dựng lại cho đồ án vibe coding, tách danh sách nguồn bằng dấu chấm `•`). Đã hoàn thiện `ve-chung-toi.html` giữ nguyên câu chữ, gắn đúng mã `<iframe>` Google Maps rộng 100%, chú thích và liên kết `"Mở trong Google Maps"` trỏ đúng `227 Nguyen Van Cu, Ho Chi Minh`, giữ nút `"Dùng thử Pow"` (`phan-loai.html`), xóa hết chữ `"tạm"`, tên file `.md`, dòng `"Trạng thái"` và hướng dẫn thay mã bản đồ; đồng thời cập nhật dòng `Trạng thái` trong `NOI_DUNG_VE_CHUNG_TOI.md` thành `Bảo đã duyệt ngày 26/12/2026` (và báo lại các điểm chính tả/cách viết hoa, phần liệt kê thiếu hai nguồn ngoài phạm vi so với `HE_SO_PHAT_THAI.md` mà không tự sửa). Chạy `node --test` đạt 59/59 ca và kiểm tra trên Chrome headless ở 1280px và 390px: bản đồ hiển thị đúng, không tràn ngang, Console không có lỗi. Đã commit `"Hoàn thiện trang Về chúng tôi"` và push lên `origin/main`.
 **File thay đổi:** `Pow_bo_file_v4/ve-chung-toi.html`, `Pow_bo_file_v4/NOI_DUNG_VE_CHUNG_TOI.md`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 19 (26/12/2026, 21:51)
+**Prompt:** Chỉ sửa câu chữ, không đổi giao diện hay logic:
+1. index.html: đổi "mà cơ sở cần thực hiện" thành "mà dự án đầu tư mới cần thực hiện".
+2. ve-chung-toi.html và NOI_DUNG_VE_CHUNG_TOI.md:
+- "chưa gồm môi chất lạnh, than, khí tự nhiên, nước thải, Scope 3" thành "chưa gồm môi chất lạnh, than, khí tự nhiên, nước thải, quá trình công nghiệp, hơi mua ngoài, Scope 3".
+- "chuyên ngành Quản Lý Môi Trường – Trường đại học Khoa Học Tự Nhiên" thành "chuyên ngành Quản lý Môi trường – Trường Đại học Khoa học Tự nhiên".
+- "công văn công bố" thành "Công văn công bố".
+Ghi vào PROMPTS.md theo mẫu, commit "Sửa câu chữ trang chủ và Về chúng tôi" và push.
+**Kết quả:** Đã cập nhật đúng câu chữ yêu cầu ở `index.html`, `ve-chung-toi.html` và `NOI_DUNG_VE_CHUNG_TOI.md` mà không thay đổi giao diện hay logic. Đã kiểm tra `git diff`, ghi vào `PROMPTS.md`, commit `"Sửa câu chữ trang chủ và Về chúng tôi"` và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/index.html`, `Pow_bo_file_v4/ve-chung-toi.html`, `Pow_bo_file_v4/NOI_DUNG_VE_CHUNG_TOI.md`, `Pow_bo_file_v4/PROMPTS.md`.
