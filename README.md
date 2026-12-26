@@ -3,6 +3,7 @@
 - **Sinh viên thực hiện:** Nguyễn Hoàng Bảo
 - **Website:** https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/
 - **Mã nguồn GitHub:** https://github.com/nguyenbao214/POW_Tracuuphaplymoitruong
+- **Báo cáo PDF:** [Bao_cao_do_an_Pow.pdf](Bao_cao_do_an_Pow.pdf)
 
 ---
 
@@ -149,6 +150,7 @@ Xem nguyên văn toàn bộ nhật ký prompt tại [PROMPTS.md](PROMPTS.md).
 | 20 | 26/12/2026, 21:59 | Rà soát toàn bộ web live trên GitHub Pages theo `PRD.md` mục 6 và `AGENTS.md`, chưa sửa code | Chạy `node --test` đạt 59/59, kiểm tra cả 6 trang ở 1280px và 390px trên GitHub Pages, báo cáo 0 lỗi phải sửa, 1 lỗi nên sửa (HTTP 400 khi `?sua=` không phải UUID), 1 điểm bỏ qua, commit và push |
 | 21 | 26/12/2026, 22:11 | Viết `README.md` báo cáo đồ án, chụp 4 ảnh từ web thật, ẩn email trong `PROMPTS.md`, commit và push | Chụp 4 ảnh vào `assets/bao-cao/` (đã xóa bản ghi thử), thay email bằng `[email]` trong `PROMPTS.md`, viết `README.md`, kiểm tra mọi link và ảnh, commit và push |
 | 22 | 26/12/2026, 22:26 | Đổi 6 link trong bảng "Các trang" mục 2 của `README.md` sang địa chỉ GitHub Pages thật (`thu-tuc.html` trỏ `?id=dtm`) | Đã cập nhật 6 link trong bảng mục 2 (giữ nguyên chữ hiển thị và phần khác), kiểm tra cả 6 link mở được mã 200, cập nhật `PROMPTS.md`, commit và push |
+| 23 | 26/12/2026, 22:53 | Thêm link tương đối tới `Bao_cao_do_an_Pow.pdf` ở đầu `README.md`, cập nhật `PROMPTS.md`, commit `"Thêm báo cáo PDF"` và push | Đã thêm liên kết `Bao_cao_do_an_Pow.pdf` dưới link GitHub trong `README.md` (giữ nguyên file PDF), cập nhật bảng mục 5 và `PROMPTS.md`, commit file PDF cùng thay đổi và push lên `origin/main` |
 
 ---
 

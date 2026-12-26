@@ -258,3 +258,11 @@ Kiểm tra mọi link và ảnh trong README.md. Ghi prompt này vào PROMPTS.md
 Kiểm tra 6 link đều mở được. Ghi vào PROMPTS.md, thêm dòng tương ứng vào bảng mục 5, commit "Sửa link trang trong báo cáo" và push.
 **Kết quả:** Đã đổi đúng 6 liên kết ở cột "File & liên kết" trong bảng mục 2 của `README.md` sang URL GitHub Pages thật (trong đó `thu-tuc.html` trỏ tới `https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/thu-tuc.html?id=dtm`), giữ nguyên chữ hiển thị và các phần khác, đồng thời bổ sung dòng 22 vào bảng mục 5. Đã kiểm tra HTTP cả 6 liên kết đều trả mã 200 và mở được. Đã commit `"Sửa link trang trong báo cáo"` và push lên `origin/main`.
 **File thay đổi:** `Pow_bo_file_v4/README.md`, `Pow_bo_file_v4/PROMPTS.md`.
+
+## Prompt 23 (26/12/2026, 22:53)
+**Prompt:** File Bao_cao_do_an_Pow.pdf đã nằm sẵn trong thư mục Pow_bo_file_v4. Không sửa nội dung file này.
+1. Thêm link tới file ở đầu README.md, dưới link GitHub: "Báo cáo PDF: Bao_cao_do_an_Pow.pdf", dùng đường dẫn tương đối.
+2. Ghi vào PROMPTS.md theo mẫu, thêm dòng tương ứng vào bảng mục 5 của README.md.
+3. Commit "Thêm báo cáo PDF" và push. Kiểm tra file PDF đã có trong commit, báo tôi kết quả git status.
+**Kết quả:** Đã thêm liên kết tương đối `Bao_cao_do_an_Pow.pdf` ở đầu `README.md` ngay dưới link GitHub (không sửa nội dung file PDF), cập nhật `PROMPTS.md` và thêm dòng 23 vào bảng mục 5 của `README.md`. Đã commit `"Thêm báo cáo PDF"` gồm cả `Bao_cao_do_an_Pow.pdf`, kiểm tra `git show --stat HEAD` xác nhận file PDF có trong commit, kiểm tra `git status` sạch và push lên `origin/main`.
+**File thay đổi:** `Pow_bo_file_v4/README.md`, `Pow_bo_file_v4/PROMPTS.md`, `Pow_bo_file_v4/Bao_cao_do_an_Pow.pdf`.
