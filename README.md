@@ -33,12 +33,12 @@ Logo của Pow là chữ "Pow" (wordmark, không kèm biểu tượng), sử d�
 
 | Trang | File & liên kết | Vai trò | Chức năng chính |
 |---|---|---|---|
-| Trang chủ | [index.html](index.html) | **Trang chủ** | Giới thiệu Pow, hai nút vào hai công cụ chính, hiển thị 3 thẻ thủ tục đọc từ Supabase, câu giới hạn sử dụng |
-| Phân loại thủ tục | [phan-loai.html](phan-loai.html) | Công cụ phân loại | Biểu mẫu tối đa 6 bước cho dự án đầu tư mới, hiện kết quả kèm lý do, căn cứ, bảng thẩm quyền từ Supabase và liên kết sang trang chi tiết |
-| Chi tiết thủ tục | [thu-tuc.html](thu-tuc.html) | **Chi tiết** | Nhận `?id=dtm`, `gpmt`, `dkmt` trên URL để hiển thị thẩm quyền, hồ sơ, quy trình, thời hạn, mẫu văn bản, căn cứ và ngày cập nhật; xử lý khi thiếu hoặc sai `id` |
-| Ước tính phát thải | [phat-thai.html](phat-thai.html) | Công cụ phát thải | Tính Scope 1 và Scope 2 theo hệ số từ Supabase, hỗ trợ lưu mới (`insert`) và sửa bản đã lưu tại `?sua=<id>` (`update`) |
-| Bản ước tính của tôi | [ban-uoc-tinh.html](ban-uoc-tinh.html) | Quản lý bản lưu | Danh sách các bản ước tính của người dùng hiện tại, hỗ trợ xem chi tiết, chuyển sang sửa và xóa (`delete`) có hộp thoại xác nhận |
-| Về chúng tôi | [ve-chung-toi.html](ve-chung-toi.html) | **Về chúng tôi** | Câu chuyện xây dựng Pow, nguồn dữ liệu, giới hạn công cụ, bản đồ Google Map nhúng và nút dẫn vào công cụ phân loại |
+| Trang chủ | [index.html](https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/index.html) | **Trang chủ** | Giới thiệu Pow, hai nút vào hai công cụ chính, hiển thị 3 thẻ thủ tục đọc từ Supabase, câu giới hạn sử dụng |
+| Phân loại thủ tục | [phan-loai.html](https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/phan-loai.html) | Công cụ phân loại | Biểu mẫu tối đa 6 bước cho dự án đầu tư mới, hiện kết quả kèm lý do, căn cứ, bảng thẩm quyền từ Supabase và liên kết sang trang chi tiết |
+| Chi tiết thủ tục | [thu-tuc.html](https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/thu-tuc.html?id=dtm) | **Chi tiết** | Nhận `?id=dtm`, `gpmt`, `dkmt` trên URL để hiển thị thẩm quyền, hồ sơ, quy trình, thời hạn, mẫu văn bản, căn cứ và ngày cập nhật; xử lý khi thiếu hoặc sai `id` |
+| Ước tính phát thải | [phat-thai.html](https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/phat-thai.html) | Công cụ phát thải | Tính Scope 1 và Scope 2 theo hệ số từ Supabase, hỗ trợ lưu mới (`insert`) và sửa bản đã lưu tại `?sua=<id>` (`update`) |
+| Bản ước tính của tôi | [ban-uoc-tinh.html](https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/ban-uoc-tinh.html) | Quản lý bản lưu | Danh sách các bản ước tính của người dùng hiện tại, hỗ trợ xem chi tiết, chuyển sang sửa và xóa (`delete`) có hộp thoại xác nhận |
+| Về chúng tôi | [ve-chung-toi.html](https://nguyenbao214.github.io/POW_Tracuuphaplymoitruong/ve-chung-toi.html) | **Về chúng tôi** | Câu chuyện xây dựng Pow, nguồn dữ liệu, giới hạn công cụ, bản đồ Google Map nhúng và nút dẫn vào công cụ phân loại |
 
 **Cách các trang liên kết với nhau:**
 - Đầu mọi trang dùng chung thanh menu 5 mục do [js/chung.js](js/chung.js) tạo: `Trang chủ`, `Phân loại thủ tục`, `Ước tính phát thải`, `Bản ước tính của tôi`, `Về chúng tôi`. Ở màn hình `390px`, menu thu gọn vào nút `Menu`.
@@ -148,6 +148,7 @@ Xem nguyên văn toàn bộ nhật ký prompt tại [PROMPTS.md](PROMPTS.md).
 | 19 | 26/12/2026, 21:51 | Chỉ sửa câu chữ ở `index.html`, `ve-chung-toi.html` và `NOI_DUNG_VE_CHUNG_TOI.md` | Cập nhật đúng 4 điểm câu chữ theo yêu cầu, không đổi giao diện/logic, commit và push |
 | 20 | 26/12/2026, 21:59 | Rà soát toàn bộ web live trên GitHub Pages theo `PRD.md` mục 6 và `AGENTS.md`, chưa sửa code | Chạy `node --test` đạt 59/59, kiểm tra cả 6 trang ở 1280px và 390px trên GitHub Pages, báo cáo 0 lỗi phải sửa, 1 lỗi nên sửa (HTTP 400 khi `?sua=` không phải UUID), 1 điểm bỏ qua, commit và push |
 | 21 | 26/12/2026, 22:11 | Viết `README.md` báo cáo đồ án, chụp 4 ảnh từ web thật, ẩn email trong `PROMPTS.md`, commit và push | Chụp 4 ảnh vào `assets/bao-cao/` (đã xóa bản ghi thử), thay email bằng `[email]` trong `PROMPTS.md`, viết `README.md`, kiểm tra mọi link và ảnh, commit và push |
+| 22 | 26/12/2026, 22:26 | Đổi 6 link trong bảng "Các trang" mục 2 của `README.md` sang địa chỉ GitHub Pages thật (`thu-tuc.html` trỏ `?id=dtm`) | Đã cập nhật 6 link trong bảng mục 2 (giữ nguyên chữ hiển thị và phần khác), kiểm tra cả 6 link mở được mã 200, cập nhật `PROMPTS.md`, commit và push |
 
 ---
 
