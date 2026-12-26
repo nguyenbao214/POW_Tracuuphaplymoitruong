@@ -21,7 +21,13 @@
       </p>
     </section>
 
+    <div class="notice-warning section">
+      Phù hợp nhất với cơ sở phát thải chủ yếu từ xăng, dầu diesel, LPG và điện lưới, như văn phòng, cửa hàng, xưởng nhỏ. Nếu cơ sở dùng than, khí tự nhiên, hơi mua ngoài, có kho lạnh, xử lý nước thải, chăn nuôi hoặc phát thải từ quá trình sản xuất như xi măng, thép, hóa chất, kết quả sẽ thấp hơn thực tế.
+    </div>
+
     <section id="he-so-trang-thai" class="section" aria-live="polite"></section>
+
+    <section id="sua-trang-thai" class="section" aria-live="polite" hidden></section>
 
     <form id="form-phat-thai" class="form-stack" novalidate>
       <section class="card">
@@ -42,8 +48,9 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="ten-co-so">Tên cơ sở (1–100 ký tự, dùng khi lưu)</label>
-            <input id="ten-co-so" name="ten_co_so" class="form-input" type="text" maxlength="100" placeholder="Ví dụ: Nhà máy chế biến A">
+            <label class="form-label" for="ten-co-so">Tên cơ sở (1–100 ký tự, bắt buộc khi lưu)</label>
+            <input id="ten-co-so" name="ten_co_so" class="form-input" type="text" maxlength="100" placeholder="Ví dụ: Nhà máy chế biến A" aria-describedby="loi-ten-co-so">
+            <p id="loi-ten-co-so" class="field-error" hidden></p>
           </div>
         </div>
       </section>
@@ -142,6 +149,7 @@
 
       <section class="card">
         <p id="loi-bieu-mau" class="notice-error" style="margin-bottom: 1rem;" hidden></p>
+        <p id="luu-trang-thai" class="notice-error" style="margin-bottom: 1rem;" hidden></p>
         <div class="btn-row">
           <button id="btn-tinh" class="btn btn-primary" type="submit" disabled>Tính</button>
           <button id="btn-luu" class="btn btn-secondary" type="button" disabled aria-disabled="true">Lưu</button>
@@ -149,7 +157,7 @@
           <button id="btn-reset-phat-thai" class="btn btn-ghost" type="button">Nhập lại từ đầu</button>
         </div>
         <p id="save-hint" class="field-hint" style="margin-top: 0.75rem; margin-bottom: 0;">
-          Chức năng lưu sẽ có ở bước sau. Xóa dữ liệu trình duyệt hoặc đổi máy sẽ không mở lại được bản đã lưu.
+          Bấm Tính để xem kết quả trước khi lưu. Xóa dữ liệu trình duyệt hoặc đổi máy sẽ không mở lại được bản đã lưu.
         </p>
       </section>
     </form>

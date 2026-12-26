@@ -36,6 +36,7 @@ Thanh toán, chat AI, trang quản trị, đăng ký tài khoản, xuất PDF, S
 
 ## 5. Ràng buộc nội dung
 - Thành phần và câu bắt buộc của hai trang kết quả: theo mục 3 của `DESIGN.md`.
+- Ở đầu trang `phat-thai.html`, trước biểu mẫu, có ghi chú phạm vi phù hợp: phù hợp nhất với cơ sở phát thải chủ yếu từ xăng, dầu diesel, LPG và điện lưới (văn phòng, cửa hàng, xưởng nhỏ); nếu dùng than, khí tự nhiên, hơi mua ngoài, có kho lạnh, xử lý nước thải, chăn nuôi hoặc phát thải từ quá trình sản xuất (xi măng, thép, hóa chất), kết quả sẽ thấp hơn thực tế.
 - Không đưa tên hoặc số liệu dự án, khách hàng thật.
 - Không ghi số người dùng, đánh giá, đối tác hoặc chứng nhận không có thật.
 

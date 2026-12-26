@@ -6,17 +6,29 @@ import {
   taoTrangThaiDangTai
 } from '../chung.js';
 import { NGUON_CHUA_TINH, tinhPhatThai } from '../logic-phat-thai.js';
-import { supabase } from '../supabase.js';
+import { baoDamPhienDangNhap, layPhienHienTai, supabase } from '../supabase.js';
 
 ganKhungChung('phat-thai.html');
 
 const KHOA_NHAP = 'pow_nhap_phat_thai';
+const KHOA_THONG_BAO = 'pow_thong_bao_ban_uoc_tinh';
+const CANH_BAO_MAT_DU_LIEU = 'Xóa dữ liệu trình duyệt hoặc đổi máy sẽ không mở lại được bản đã lưu.';
 
+const params = new URLSearchParams(window.location.search);
+const rawSuaId = params.get('sua');
+const suaId = rawSuaId ? rawSuaId.trim() : '';
+const cheDoSua = suaId.length > 0;
+
+const pageTitle = document.getElementById('phat-thai-tieu-de');
 const statusSection = document.getElementById('he-so-trang-thai');
+const editStatusSection = document.getElementById('sua-trang-thai');
 const form = document.getElementById('form-phat-thai');
 const formErrorEl = document.getElementById('loi-bieu-mau');
+const saveStatusEl = document.getElementById('luu-trang-thai');
+const saveHintEl = document.getElementById('save-hint');
 const btnCalc = document.getElementById('btn-tinh');
 const btnSave = document.getElementById('btn-luu');
+const btnCancelEdit = document.getElementById('btn-huy-sua');
 const btnReset = document.getElementById('btn-reset-phat-thai');
 const yearHintEl = document.getElementById('ghi-chu-nam-nhap');
 
@@ -45,6 +57,7 @@ const inputs = {
 
 const errorEls = {
   nam: document.getElementById('loi-nam'),
+  ten_co_so: document.getElementById('loi-ten-co-so'),
   do_co_dinh_lit: document.getElementById('loi-do-co-dinh-lit'),
   do_xe_lit: document.getElementById('loi-do-xe-lit'),
   xang_lit: document.getElementById('loi-xang-lit'),
@@ -58,6 +71,17 @@ const errorEls = {
 
 let bangHeSo = [];
 let heSoDaTai = false;
+let dangXuLyLuu = false;
+let ketQuaHienTai = null;
+let dauVaoDaTinh = null;
+let canTinhLaiSauSua = false;
+
+if (cheDoSua) {
+  document.title = 'Sửa bản ước tính – Pow';
+  if (pageTitle) pageTitle.textContent = 'Sửa bản ước tính phát thải';
+  if (btnSave) btnSave.textContent = 'Cập nhật';
+  if (btnCancelEdit) btnCancelEdit.hidden = false;
+}
 
 function capNhatGhiChuNam() {
   if (!yearHintEl || !inputs.nam) return;
@@ -65,21 +89,53 @@ function capNhatGhiChuNam() {
   yearHintEl.hidden = !(nam === 2025 || nam === 2026);
 }
 
+function capNhatTrangThaiNutLuu() {
+  if (!btnSave) return;
+  const sanSang = Boolean(heSoDaTai && ketQuaHienTai && dauVaoDaTinh && !dangXuLyLuu);
+  btnSave.disabled = !sanSang;
+  if (sanSang) {
+    btnSave.removeAttribute('aria-disabled');
+  } else {
+    btnSave.setAttribute('aria-disabled', 'true');
+  }
+
+  if (saveHintEl) {
+    if (sanSang) {
+      saveHintEl.textContent = CANH_BAO_MAT_DU_LIEU;
+    } else if (!heSoDaTai) {
+      saveHintEl.textContent = `Cần tải xong hệ số phát thải trước khi tính và lưu. ${CANH_BAO_MAT_DU_LIEU}`;
+    } else if (canTinhLaiSauSua) {
+      saveHintEl.textContent = `Bạn vừa sửa số liệu, hãy bấm Tính lại trước khi ${cheDoSua ? 'cập nhật' : 'lưu'}. ${CANH_BAO_MAT_DU_LIEU}`;
+    } else {
+      saveHintEl.textContent = `Bấm Tính để xem kết quả trước khi ${cheDoSua ? 'cập nhật' : 'lưu'}. ${CANH_BAO_MAT_DU_LIEU}`;
+    }
+  }
+}
+
+function xoaLoiTruong(key) {
+  const errEl = errorEls[key];
+  const input = inputs[key];
+  if (errEl) {
+    errEl.hidden = true;
+    errEl.textContent = '';
+  }
+  if (input) {
+    input.classList.remove('is-invalid');
+    input.removeAttribute('aria-invalid');
+  }
+}
+
 function xoaTatCaLoi() {
   if (formErrorEl) {
     formErrorEl.hidden = true;
     formErrorEl.textContent = '';
   }
-  for (const [key, errEl] of Object.entries(errorEls)) {
-    if (errEl) {
-      errEl.hidden = true;
-      errEl.textContent = '';
-    }
-    const input = inputs[key];
-    if (input) {
-      input.classList.remove('is-invalid');
-      input.removeAttribute('aria-invalid');
-    }
+  if (saveStatusEl) {
+    saveStatusEl.hidden = true;
+    saveStatusEl.textContent = '';
+  }
+  for (const key of Object.keys(errorEls)) {
+    xoaLoiTruong(key);
   }
 }
 
@@ -97,7 +153,10 @@ function hienLoiTruong(key, message) {
 }
 
 function anKetQua() {
+  ketQuaHienTai = null;
+  dauVaoDaTinh = null;
   if (resultSection) resultSection.hidden = true;
+  capNhatTrangThaiNutLuu();
 }
 
 function docSoTuInput(inputEl) {
@@ -123,7 +182,24 @@ function docDauVaoTuForm() {
   };
 }
 
+function chuanHoaDauVaoDeLuu(dauVao) {
+  const soHoacKhong = (val) => (val === '' || val === null || val === undefined ? 0 : Number(val));
+  return {
+    nam: Number(dauVao.nam),
+    do_co_dinh_lit: soHoacKhong(dauVao.do_co_dinh_lit),
+    do_xe_lit: soHoacKhong(dauVao.do_xe_lit),
+    xang_lit: soHoacKhong(dauVao.xang_lit),
+    loai_xang: dauVao.loai_xang || 'khoang',
+    lpg_cn_kg: soHoacKhong(dauVao.lpg_cn_kg),
+    lpg_tm_kg: soHoacKhong(dauVao.lpg_tm_kg),
+    dien_kwh: soHoacKhong(dauVao.dien_kwh),
+    khoi_luong_rieng_do: Number(dauVao.khoi_luong_rieng_do),
+    khoi_luong_rieng_xang: Number(dauVao.khoi_luong_rieng_xang)
+  };
+}
+
 function luuNhapTam() {
+  if (cheDoSua) return;
   try {
     const duLieu = {
       nam: inputs.nam?.value || '2024',
@@ -145,6 +221,7 @@ function luuNhapTam() {
 }
 
 function napNhapTam() {
+  if (cheDoSua) return;
   try {
     const raw = sessionStorage.getItem(KHOA_NHAP);
     if (!raw) return;
@@ -213,7 +290,7 @@ function taoDongHeSoDaDung(dauVao) {
   return dong;
 }
 
-function hienKetQua(ketQua, dauVao) {
+function hienKetQua(ketQua, dauVao, cuonXuong = true) {
   if (totalEl) totalEl.textContent = `${dinhDangPhatThai(ketQua.tong)} tCO₂e`;
   if (scope1El) scope1El.textContent = `${dinhDangPhatThai(ketQua.scope1)} tCO₂e`;
   if (scope2El) scope2El.textContent = `${dinhDangPhatThai(ketQua.scope2)} tCO₂`;
@@ -246,13 +323,20 @@ function hienKetQua(ketQua, dauVao) {
     inventoryNoticeEl.hidden = !ketQua.nhac_kiem_ke;
   }
 
+  ketQuaHienTai = ketQua;
+  dauVaoDaTinh = chuanHoaDauVaoDeLuu(dauVao);
+  canTinhLaiSauSua = false;
+
   if (resultSection) {
     resultSection.hidden = false;
-    resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (cuonXuong) {
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
+  capNhatTrangThaiNutLuu();
 }
 
-function xuLyTinh() {
+function xuLyTinh(cuonXuong = true) {
   if (!heSoDaTai) return;
   xoaTatCaLoi();
 
@@ -274,12 +358,194 @@ function xuLyTinh() {
     return;
   }
 
-  hienKetQua(ketQua, dauVao);
+  hienKetQua(ketQua, dauVao, cuonXuong);
+}
+
+function hienLoiKhongTimThayBanSua(thongBao) {
+  if (form) form.hidden = true;
+  if (resultSection) resultSection.hidden = true;
+  if (!editStatusSection) return;
+
+  const box = document.createElement('div');
+  box.className = 'notice-error';
+
+  const p = document.createElement('p');
+  p.textContent = thongBao;
+
+  const link = document.createElement('a');
+  link.className = 'btn btn-secondary';
+  link.href = 'ban-uoc-tinh.html';
+  link.textContent = 'Quay lại danh sách';
+
+  box.append(p, link);
+  editStatusSection.replaceChildren(box);
+  editStatusSection.hidden = false;
+}
+
+function dienDuLieuBanSua(banGhi) {
+  const dv = banGhi.dau_vao && typeof banGhi.dau_vao === 'object' ? banGhi.dau_vao : {};
+  const datSo = (input, giaTri) => {
+    if (!input) return;
+    if (giaTri === 0 || giaTri === '0' || giaTri === null || giaTri === undefined) {
+      input.value = '';
+    } else {
+      input.value = String(giaTri);
+    }
+  };
+
+  if (inputs.nam) inputs.nam.value = String(dv.nam ?? banGhi.nam ?? 2024);
+  if (inputs.ten_co_so) inputs.ten_co_so.value = banGhi.ten_co_so || '';
+  datSo(inputs.do_co_dinh_lit, dv.do_co_dinh_lit);
+  datSo(inputs.do_xe_lit, dv.do_xe_lit);
+  datSo(inputs.xang_lit, dv.xang_lit);
+  if (inputs.loai_xang) inputs.loai_xang.value = dv.loai_xang || 'khoang';
+  datSo(inputs.lpg_cn_kg, dv.lpg_cn_kg);
+  datSo(inputs.lpg_tm_kg, dv.lpg_tm_kg);
+  datSo(inputs.dien_kwh, dv.dien_kwh);
+  if (inputs.khoi_luong_rieng_do) inputs.khoi_luong_rieng_do.value = String(dv.khoi_luong_rieng_do ?? '0.84');
+  if (inputs.khoi_luong_rieng_xang) inputs.khoi_luong_rieng_xang.value = String(dv.khoi_luong_rieng_xang ?? '0.74');
+
+  capNhatGhiChuNam();
+  xuLyTinh(false);
+}
+
+async function napBanSua() {
+  if (!cheDoSua) return true;
+  if (editStatusSection) {
+    editStatusSection.hidden = false;
+    editStatusSection.replaceChildren(taoTrangThaiDangTai('Đang tải bản ước tính cần sửa...'));
+  }
+  if (form) form.hidden = true;
+
+  try {
+    const session = await layPhienHienTai();
+    if (!session) {
+      hienLoiKhongTimThayBanSua('Không tìm thấy bản ước tính này vì trình duyệt chưa có phiên lưu trữ.');
+      return false;
+    }
+
+    const { data, error } = await supabase
+      .from('estimates')
+      .select('id, ten_co_so, nam, dau_vao')
+      .eq('id', suaId)
+      .maybeSingle();
+
+    if (error || !data) {
+      hienLoiKhongTimThayBanSua('Không tìm thấy bản ước tính cần sửa hoặc bạn không có quyền truy cập.');
+      return false;
+    }
+
+    if (editStatusSection) {
+      editStatusSection.replaceChildren();
+      editStatusSection.hidden = true;
+    }
+    if (form) form.hidden = false;
+    dienDuLieuBanSua(data);
+    return true;
+  } catch {
+    hienLoiKhongTimThayBanSua('Không tải được bản ước tính cần sửa.');
+    return false;
+  }
+}
+
+async function xuLyLuu() {
+  if (dangXuLyLuu || !heSoDaTai || !ketQuaHienTai || !dauVaoDaTinh) return;
+
+  xoaLoiTruong('ten_co_so');
+  if (saveStatusEl) {
+    saveStatusEl.hidden = true;
+    saveStatusEl.textContent = '';
+  }
+
+  const tenCoSo = inputs.ten_co_so ? inputs.ten_co_so.value.trim() : '';
+  if (tenCoSo.length < 1 || tenCoSo.length > 100) {
+    hienLoiTruong('ten_co_so', 'Tên cơ sở bắt buộc, dài từ 1 đến 100 ký tự.');
+    inputs.ten_co_so?.focus();
+    return;
+  }
+
+  dangXuLyLuu = true;
+  if (btnSave) btnSave.classList.add('is-loading');
+  if (btnCalc) btnCalc.disabled = true;
+  if (btnReset) btnReset.disabled = true;
+  capNhatTrangThaiNutLuu();
+
+  try {
+    if (cheDoSua) {
+      const session = await layPhienHienTai();
+      if (!session) {
+        throw new Error('Không tìm thấy phiên người dùng để cập nhật.');
+      }
+
+      const { data, error } = await supabase
+        .from('estimates')
+        .update({
+          ten_co_so: tenCoSo,
+          nam: dauVaoDaTinh.nam,
+          dau_vao: dauVaoDaTinh,
+          scope1: ketQuaHienTai.scope1,
+          scope2: ketQuaHienTai.scope2
+        })
+        .eq('id', suaId)
+        .select('id')
+        .maybeSingle();
+
+      if (error || !data) {
+        throw error || new Error('Không tìm thấy bản ước tính để cập nhật.');
+      }
+
+      try {
+        sessionStorage.setItem(KHOA_THONG_BAO, 'Đã cập nhật bản ước tính.');
+      } catch {
+        // Bỏ qua nếu sessionStorage bị chặn
+      }
+      window.location.href = 'ban-uoc-tinh.html';
+      return;
+    }
+
+    const session = await baoDamPhienDangNhap();
+    const { error } = await supabase
+      .from('estimates')
+      .insert({
+        user_id: session.user.id,
+        ten_co_so: tenCoSo,
+        nam: dauVaoDaTinh.nam,
+        dau_vao: dauVaoDaTinh,
+        scope1: ketQuaHienTai.scope1,
+        scope2: ketQuaHienTai.scope2
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    xoaNhapTam();
+    try {
+      sessionStorage.setItem(KHOA_THONG_BAO, 'Đã lưu bản ước tính.');
+    } catch {
+      // Bỏ qua nếu sessionStorage bị chặn
+    }
+    window.location.href = 'ban-uoc-tinh.html';
+  } catch (err) {
+    if (saveStatusEl) {
+      const chiTiet = err?.message ? ` (${err.message})` : '';
+      saveStatusEl.textContent = `${cheDoSua ? 'Không cập nhật được bản ước tính' : 'Không lưu được bản ước tính'}. Vui lòng thử lại.${chiTiet}`;
+      saveStatusEl.hidden = false;
+    }
+  } finally {
+    dangXuLyLuu = false;
+    if (btnSave) btnSave.classList.remove('is-loading');
+    if (btnCalc) btnCalc.disabled = !heSoDaTai;
+    if (btnReset) btnReset.disabled = false;
+    capNhatTrangThaiNutLuu();
+  }
 }
 
 async function taiHeSo() {
   heSoDaTai = false;
   if (btnCalc) btnCalc.disabled = true;
+  capNhatTrangThaiNutLuu();
+
   if (statusSection) {
     statusSection.hidden = false;
     statusSection.replaceChildren(taoTrangThaiDangTai('Đang tải...'));
@@ -308,11 +574,18 @@ async function taiHeSo() {
       statusSection.replaceChildren();
       statusSection.hidden = true;
     }
+
+    if (cheDoSua) {
+      await napBanSua();
+    } else {
+      capNhatTrangThaiNutLuu();
+    }
   } catch {
     if (statusSection) {
       statusSection.hidden = false;
       statusSection.replaceChildren(taoThongBaoLoi(taiHeSo));
     }
+    capNhatTrangThaiNutLuu();
   }
 }
 
@@ -324,18 +597,31 @@ for (const [key, input] of Object.entries(inputs)) {
     if (key === 'nam') {
       capNhatGhiChuNam();
     }
-    if (key !== 'ten_co_so') {
-      anKetQua();
-      xoaTatCaLoi();
+    if (key === 'ten_co_so') {
+      xoaLoiTruong('ten_co_so');
+      if (saveStatusEl) {
+        saveStatusEl.hidden = true;
+        saveStatusEl.textContent = '';
+      }
+      return;
     }
+    if (ketQuaHienTai !== null) {
+      canTinhLaiSauSua = true;
+    }
+    anKetQua();
+    xoaTatCaLoi();
   });
 }
 
 if (form) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    xuLyTinh();
+    xuLyTinh(true);
   });
+}
+
+if (btnSave) {
+  btnSave.addEventListener('click', xuLyLuu);
 }
 
 if (btnReset) {
@@ -344,14 +630,17 @@ if (btnReset) {
     if (inputs.nam) inputs.nam.value = '2024';
     if (inputs.khoi_luong_rieng_do) inputs.khoi_luong_rieng_do.value = '0.84';
     if (inputs.khoi_luong_rieng_xang) inputs.khoi_luong_rieng_xang.value = '0.74';
-    xoaNhapTam();
+    if (!cheDoSua) {
+      xoaNhapTam();
+    }
+    canTinhLaiSauSua = false;
     xoaTatCaLoi();
     anKetQua();
     capNhatGhiChuNam();
-    if (btnSave) btnSave.disabled = true;
   });
 }
 
 napNhapTam();
 capNhatGhiChuNam();
+capNhatTrangThaiNutLuu();
 taiHeSo();
