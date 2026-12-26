@@ -17,11 +17,13 @@
     <section class="page-intro">
       <h1>Phân loại thủ tục môi trường</h1>
       <p class="lead">
-        Khung biểu mẫu 6 bước tạm. Logic pháp lý và dữ liệu ngành sẽ được nối ở bước tiếp theo.
+        Trả lời lần lượt tối đa 6 bước cho dự án đầu tư mới để xác định nghĩa vụ ĐTM, GPMT hoặc ĐKMT, thời điểm và nơi nộp theo Nghị quyết 66.19/2026/NQ-CP.
       </p>
     </section>
 
-    <section id="phan-loai-form-card" class="card section">
+    <section id="phan-loai-trang-thai" class="section" aria-live="polite"></section>
+
+    <section id="phan-loai-form-card" class="card section" hidden>
       <div class="step-bar">
         <span id="step-label" class="step-label">Bước 1/6</span>
         <div class="step-progress" aria-hidden="true">
@@ -29,79 +31,390 @@
         </div>
       </div>
 
-      <form class="form-stack" onsubmit="return false;">
-        <div class="form-group" data-step="1">
-          <h2>Bước 1: Tình trạng và giai đoạn dự án (mẫu)</h2>
-          <p class="muted">Ô chọn tạm để kiểm tra giao diện từng bước.</p>
-          <div class="radio-group">
+      <form id="form-phan-loai" class="form-stack" novalidate>
+        <!-- Bước 1 -->
+        <div class="form-stack" data-step="1">
+          <h2>Bước 1: Ngày lập hồ sơ và trường hợp miễn chung</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ngay">Ngày lập hồ sơ</label>
+            <input id="pl-ngay" name="ngay" class="form-input" type="date" aria-describedby="goi-y-ngay loi-pl-ngay">
+            <p id="goi-y-ngay" class="field-hint">Phạm vi áp dụng của công cụ: từ 18/05/2026 đến hết 28/02/2027.</p>
+            <p id="loi-pl-ngay" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
             <label class="radio-option">
-              <input type="radio" name="buoc1" value="moi" checked>
-              <span>Dự án đầu tư mới (mẫu)</span>
+              <input id="pl-dau-tu-cong-khan-cap" name="dau_tu_cong_khan_cap" type="checkbox">
+              <span>Dự án đầu tư công khẩn cấp (được miễn ĐTM và GPMT; vẫn xét ĐKMT)</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-co-mien-quoc-hoi" name="co_mien_quoc_hoi" type="checkbox">
+              <span>Dự án được miễn thủ tục môi trường theo luật hoặc nghị quyết của Quốc hội</span>
+            </label>
+          </div>
+
+          <div id="pl-nhom-mien" class="form-stack" style="padding-left: 1rem; border-left: 2px solid var(--border-color);" hidden>
+            <p class="field-hint" style="margin-bottom: 0;">Chọn thủ tục được miễn:</p>
+            <label class="radio-option">
+              <input id="pl-mien-dtm" name="mien_dtm" type="checkbox">
+              <span>Miễn Đánh giá tác động môi trường (ĐTM)</span>
             </label>
             <label class="radio-option">
-              <input type="radio" name="buoc1" value="mo-rong">
-              <span>Dự án mở rộng / nâng công suất (mẫu)</span>
+              <input id="pl-mien-gpmt" name="mien_gpmt" type="checkbox">
+              <span>Miễn Giấy phép môi trường (GPMT)</span>
+            </label>
+            <label class="radio-option">
+              <input id="pl-mien-dkmt" name="mien_dkmt" type="checkbox">
+              <span>Miễn Đăng ký môi trường (ĐKMT)</span>
             </label>
           </div>
         </div>
 
-        <div class="form-group" data-step="2" hidden>
-          <h2>Bước 2: Loại hình sản xuất, kinh doanh, dịch vụ (mẫu)</h2>
-          <label class="form-label" for="tam-nganh">Nhóm loại hình (tạm)</label>
-          <select id="tam-nganh" class="form-select">
-            <option value="tam-1">Loại hình mẫu A</option>
-            <option value="tam-2">Loại hình mẫu B</option>
-          </select>
-        </div>
+        <!-- Bước 2 -->
+        <div class="form-stack" data-step="2" hidden>
+          <h2>Bước 2: Loại hình, công suất và chất thải đặc thù</h2>
 
-        <div class="form-group" data-step="3" hidden>
-          <h2>Bước 3: Quy mô, công suất, diện tích (mẫu)</h2>
-          <label class="form-label" for="tam-quy-mo">Quy mô dự án (tạm)</label>
-          <div class="input-with-unit">
-            <input id="tam-quy-mo" class="form-input" type="number" min="0" placeholder="0">
-            <span class="input-unit">đơn vị mẫu</span>
+          <div class="form-group">
+            <label class="form-label" for="pl-loai-hinh">Loại hình dự án</label>
+            <select id="pl-loai-hinh" name="loai_hinh" class="form-select" aria-describedby="pl-loai-hinh-ghi-chu pl-nhac-nhieu-loai-hinh"></select>
+            <p id="pl-loai-hinh-ghi-chu" class="field-hint" hidden></p>
+            <p id="pl-nhac-nhieu-loai-hinh" class="field-hint">Nếu dự án có nhiều loại hình sản xuất, hãy chạy phân loại riêng cho từng loại hình.</p>
           </div>
-        </div>
 
-        <div class="form-group" data-step="4" hidden>
-          <h2>Bước 4: Yếu tố nhạy cảm về môi trường (mẫu)</h2>
-          <div class="radio-group">
+          <div id="pl-nhom-cong-suat" class="form-stack" hidden>
+            <div class="form-group">
+              <label class="form-label" for="pl-cong-suat-gia-tri">Công suất thiết kế</label>
+              <input id="pl-cong-suat-gia-tri" name="cong_suat_gia_tri" class="form-input" type="number" min="0" step="any" placeholder="Nhập công suất" aria-describedby="loi-pl-cong-suat">
+              <p id="loi-pl-cong-suat" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pl-cong-suat-don-vi">Đơn vị công suất</label>
+              <select id="pl-cong-suat-don-vi" name="cong_suat_don_vi" class="form-select"></select>
+            </div>
+          </div>
+
+          <div class="form-group">
             <label class="radio-option">
-              <input type="radio" name="buoc4" value="khong" checked>
-              <span>Không có yếu tố nhạy cảm (mẫu)</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="buoc4" value="co">
-              <span>Có yếu tố nhạy cảm về môi trường (mẫu)</span>
+              <input id="pl-xu-ly-ctnh" name="xu_ly_ctnh" type="checkbox">
+              <span>Có hoạt động tái chế, xử lý chất thải nguy hại</span>
             </label>
           </div>
-        </div>
 
-        <div class="form-group" data-step="5" hidden>
-          <h2>Bước 5: Phát sinh chất thải (mẫu)</h2>
-          <div class="radio-group">
+          <div class="form-group">
             <label class="radio-option">
-              <input type="radio" name="buoc5" value="duoi" checked>
-              <span>Dưới ngưỡng phải cấp phép (mẫu)</span>
-            </label>
-            <label class="radio-option">
-              <input type="radio" name="buoc5" value="vuot">
-              <span>Đạt ngưỡng phát sinh chất thải (mẫu)</span>
+              <input id="pl-nhap-phe-lieu" name="nhap_phe_lieu" type="checkbox">
+              <span>Có nhập khẩu phế liệu làm nguyên liệu sản xuất</span>
             </label>
           </div>
         </div>
 
-        <div class="form-group" data-step="6" hidden>
-          <h2>Bước 6: Trường hợp miễn Đăng ký môi trường (mẫu)</h2>
-          <div class="radio-group">
+        <!-- Bước 3 -->
+        <div class="form-stack" data-step="3" hidden>
+          <h2>Bước 3: Vị trí, diện tích và khu vực nhạy cảm</h2>
+
+          <div class="form-group">
             <label class="radio-option">
-              <input type="radio" name="buoc6" value="khong" checked>
-              <span>Không thuộc diện miễn ĐKMT (mẫu)</span>
+              <input id="pl-trong-khu-da-duyet" name="trong_khu_da_duyet" type="checkbox">
+              <span>Nằm trong khu sản xuất, kinh doanh, dịch vụ tập trung hoặc cụm công nghiệp mà hạ tầng đã được phê duyệt ĐTM hoặc cấp GPMT</span>
             </label>
+          </div>
+
+          <div class="form-group">
             <label class="radio-option">
-              <input type="radio" name="buoc6" value="co">
-              <span>Thuộc diện miễn ĐKMT (mẫu)</span>
+              <input id="pl-co-xay-dung" name="co_xay_dung" type="checkbox">
+              <span>Dự án có cấu phần xây dựng</span>
             </label>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-chuyen-muc-dich" name="chuyen_muc_dich" type="checkbox">
+              <span>Có chuyển mục đích sử dụng đất, mặt nước</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ha-dat">Diện tích đất, mặt nước sử dụng</label>
+            <div class="input-with-unit">
+              <input id="pl-ha-dat" name="ha_dat" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-ha-dat">
+              <span class="input-unit">ha</span>
+            </div>
+            <p id="loi-pl-ha-dat" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ha-bien">Diện tích khu vực biển sử dụng</label>
+            <div class="input-with-unit">
+              <input id="pl-ha-bien" name="ha_bien" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-ha-bien">
+              <span class="input-unit">ha</span>
+            </div>
+            <p id="loi-pl-ha-bien" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Khu vực nhạy cảm về môi trường (chọn khu vực có liên quan để nhập diện tích)</span>
+            <div class="form-stack" id="pl-khu-nhay-cam-nhom" style="margin-top: 0.4rem;">
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="rung_dac_dung">
+                  <span>Rừng đặc dụng</span>
+                </label>
+                <div class="form-group" data-knc-wrap="rung_dac_dung" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-rung-dac-dung">Diện tích rừng đặc dụng</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-rung-dac-dung" data-knc-input="rung_dac_dung" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-rung_dac_dung" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="bao_ve_nguon_loi_thuy_san">
+                  <span>Khu bảo vệ nguồn lợi thủy sản</span>
+                </label>
+                <div class="form-group" data-knc-wrap="bao_ve_nguon_loi_thuy_san" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-thuy-san">Diện tích khu bảo vệ nguồn lợi thủy sản</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-thuy-san" data-knc-input="bao_ve_nguon_loi_thuy_san" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-bao_ve_nguon_loi_thuy_san" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="bao_ton_thien_nhien">
+                  <span>Khu bảo tồn thiên nhiên</span>
+                </label>
+                <div class="form-group" data-knc-wrap="bao_ton_thien_nhien" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-bao-ton">Diện tích khu bảo tồn thiên nhiên</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-bao-ton" data-knc-input="bao_ton_thien_nhien" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-bao_ton_thien_nhien" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="loi_du_tru_sinh_quyen">
+                  <span>Vùng lõi khu dự trữ sinh quyển</span>
+                </label>
+                <div class="form-group" data-knc-wrap="loi_du_tru_sinh_quyen" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-sinh-quyen">Diện tích vùng lõi khu dự trữ sinh quyển</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-sinh-quyen" data-knc-input="loi_du_tru_sinh_quyen" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-loi_du_tru_sinh_quyen" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="loi_di_san_the_gioi">
+                  <span>Vùng lõi di sản thiên nhiên thế giới</span>
+                </label>
+                <div class="form-group" data-knc-wrap="loi_di_san_the_gioi" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-di-san">Diện tích vùng lõi di sản thiên nhiên thế giới</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-di-san" data-knc-input="loi_di_san_the_gioi" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-loi_di_san_the_gioi" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="dat_ngap_nuoc">
+                  <span>Đất ngập nước quan trọng</span>
+                </label>
+                <div class="form-group" data-knc-wrap="dat_ngap_nuoc" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-ngap-nuoc">Diện tích đất ngập nước quan trọng</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-ngap-nuoc" data-knc-input="dat_ngap_nuoc" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-dat_ngap_nuoc" class="field-error" hidden></p>
+                </div>
+              </div>
+
+              <div>
+                <label class="radio-option">
+                  <input type="checkbox" data-knc-toggle="rung_tu_nhien_phong_ho">
+                  <span>Rừng tự nhiên hoặc rừng phòng hộ</span>
+                </label>
+                <div class="form-group" data-knc-wrap="rung_tu_nhien_phong_ho" style="margin-top: 0.5rem; padding-left: 1rem;" hidden>
+                  <label class="form-label" for="pl-knc-rung-tu-nhien">Diện tích rừng tự nhiên hoặc rừng phòng hộ</label>
+                  <div class="input-with-unit">
+                    <input id="pl-knc-rung-tu-nhien" data-knc-input="rung_tu_nhien_phong_ho" class="form-input" type="number" min="0" step="any" placeholder="0">
+                    <span class="input-unit">ha</span>
+                  </div>
+                  <p id="loi-pl-knc-rung_tu_nhien_phong_ho" class="field-error" hidden></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pl-nhom-ngoai-le-b" class="form-group" hidden>
+            <label class="radio-option">
+              <input id="pl-ngoai-le-diem-b" name="ngoai_le_diem_b" type="checkbox">
+              <span>Thuộc ngoại lệ: chỉ bảo trì, duy tu bảo đảm an toàn giao thông hoặc chỉ để quản lý, bảo vệ rừng, bảo tồn, phòng cháy rừng, lâm sinh</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-la-nuoi-trong" name="la_nuoi_trong" type="checkbox">
+              <span>Dự án nuôi trồng thủy sản</span>
+            </label>
+          </div>
+
+          <div id="pl-nhom-nuoi-trong" class="form-group" style="padding-left: 1rem; border-left: 2px solid var(--border-color);" hidden>
+            <label class="form-label" for="pl-nuoi-trong">Phương pháp nuôi trồng thủy sản</label>
+            <select id="pl-nuoi-trong" name="nuoi_trong" class="form-select">
+              <option value="tham_canh">Thâm canh</option>
+              <option value="ban_tham_canh">Bán thâm canh</option>
+              <option value="khac">Quảng canh hoặc phương pháp khác (không thâm canh, bán thâm canh)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-phat-trien-rung" name="phat_trien_rung" type="checkbox">
+              <span>Dự án phát triển rừng, lâm sinh</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Bước 4 -->
+        <div class="form-stack" data-step="4" hidden>
+          <h2>Bước 4: Hoạt động đặc thù</h2>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-hat-nhan" name="hat_nhan" type="checkbox">
+              <span>Nhà máy điện hạt nhân hoặc lò phản ứng nghiên cứu</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-lan-bien" name="lan_bien" type="checkbox">
+              <span>Dự án có lấn biển</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-khai-thac-khoang-san" name="khai_thac_khoang_san" type="checkbox">
+              <span>Dự án khai thác khoáng sản</span>
+            </label>
+          </div>
+
+          <div id="pl-nhom-chung-xu-ly" class="form-group" hidden>
+            <label class="radio-option">
+              <input id="pl-chung-xu-ly-nuoc" name="chung_xu_ly_nuoc" type="checkbox">
+              <span>Hạ tầng khu, cụm công nghiệp dùng chung hệ thống xử lý nước thải tập trung với khu khác</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Bước 5 -->
+        <div class="form-stack" data-step="5" hidden>
+          <h2>Bước 5: Nước thải và khí thải phải xử lý</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-nuoc-cn">Nước thải công nghiệp phải xử lý</label>
+            <div class="input-with-unit">
+              <input id="pl-nuoc-cn" name="nuoc_cn" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-nuoc-cn">
+              <span class="input-unit">m³/ngày</span>
+            </div>
+            <p id="loi-pl-nuoc-cn" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-nuoc-sh">Nước thải sinh hoạt phải xử lý</label>
+            <div class="input-with-unit">
+              <input id="pl-nuoc-sh" name="nuoc_sh" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-nuoc-sh">
+              <span class="input-unit">m³/ngày</span>
+            </div>
+            <p id="loi-pl-nuoc-sh" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-khi-thai">Bụi, khí thải phải xử lý</label>
+            <div class="input-with-unit">
+              <input id="pl-khi-thai" name="khi_thai" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-khi-thai">
+              <span class="input-unit">m³/giờ</span>
+            </div>
+            <p id="loi-pl-khi-thai" class="field-error" hidden></p>
+          </div>
+        </div>
+
+        <!-- Bước 6 -->
+        <div class="form-stack" data-step="6" hidden>
+          <h2>Bước 6: Chất thải rắn, chất thải nguy hại và Phụ lục XVI</h2>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ctnh-gia-tri">Chất thải nguy hại phát sinh thường xuyên</label>
+            <input id="pl-ctnh-gia-tri" name="ctnh_gia_tri" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-ctnh">
+            <p id="loi-pl-ctnh" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ctnh-don-vi">Đơn vị chất thải nguy hại</label>
+            <select id="pl-ctnh-don-vi" name="ctnh_don_vi" class="form-select">
+              <option value="kg/thang">kg/tháng</option>
+              <option value="kg/nam">kg/năm</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ctr-cn-gia-tri">Chất thải rắn công nghiệp thông thường phải xử lý, phát sinh thường xuyên</label>
+            <input id="pl-ctr-cn-gia-tri" name="ctr_cn_gia_tri" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-ctr-cn">
+            <p id="loi-pl-ctr-cn" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-ctr-cn-don-vi">Đơn vị chất thải rắn công nghiệp</label>
+            <select id="pl-ctr-cn-don-vi" name="ctr_cn_don_vi" class="form-select">
+              <option value="kg/thang">kg/tháng</option>
+              <option value="kg/nam">kg/năm</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-rac-sinh-hoat">Chất thải rắn sinh hoạt phát sinh</label>
+            <div class="input-with-unit">
+              <input id="pl-rac-sinh-hoat" name="rac_sinh_hoat" class="form-input" type="number" min="0" step="any" placeholder="0" aria-describedby="loi-pl-rac-sinh-hoat">
+              <span class="input-unit">kg/ngày</span>
+            </div>
+            <p id="loi-pl-rac-sinh-hoat" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label class="radio-option">
+              <input id="pl-quan-ly-dung" name="quan_ly_dung" type="checkbox">
+              <span>Chất thải được xử lý tại chỗ hoặc quản lý theo quy định của địa phương</span>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pl-phu-luc-xvi">Nhóm thuộc Phụ lục XVI (Nghị định 08/2022/NĐ-CP, sửa bởi Nghị định 05/2025/NĐ-CP)</label>
+            <select id="pl-phu-luc-xvi" name="phu_luc_xvi" class="form-select">
+              <option value="">Không thuộc nhóm nào</option>
+            </select>
           </div>
         </div>
 
@@ -113,39 +426,7 @@
       </form>
     </section>
 
-    <section id="phan-loai-ket-qua" class="card section result-block" hidden>
-      <h2>Kết quả phân loại (khung mẫu)</h2>
-      <p><strong>Thủ tục cần thực hiện:</strong> Đánh giá tác động môi trường (ĐTM) (mẫu)</p>
-      <p><strong>Thời điểm và nơi nộp:</strong> Trước khi triển khai xây dựng, nộp tại cơ quan có thẩm quyền (mẫu).</p>
-
-      <div class="section">
-        <h3>Bảng thẩm quyền (mẫu)</h3>
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Cơ quan</th>
-              <th>Trường hợp áp dụng</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Cơ quan">Cơ quan mẫu A</td>
-              <td data-label="Trường hợp áp dụng">Dự án thuộc nhóm mẫu A.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p><strong>Lý do:</strong> Đây là nội dung khung tạm để kiểm tra thứ tự hiển thị kết quả.</p>
-      <p><strong>Căn cứ:</strong> Điều khoản pháp lý mẫu (sẽ nối logic từ <code>LOGIC_PHAP_LY.md</code>).</p>
-      <p><strong>Ngày lập hồ sơ:</strong> 25/12/2026</p>
-      <p><strong>Ghi chú:</strong> Chưa kết nối dữ liệu ngành và bộ kiểm thử.</p>
-      <p><a href="thu-tuc.html?id=dtm">Xem chi tiết thủ tục ĐTM →</a></p>
-
-      <div class="notice-warning">
-        Công cụ tham khảo, không thay thế người có chuyên môn hoặc cơ quan nhà nước.
-      </div>
-    </section>
+    <section id="phan-loai-ket-qua" class="section" aria-live="polite" hidden></section>
   </main>
 
   <script type="module" src="js/trang/phan-loai.js"></script>
